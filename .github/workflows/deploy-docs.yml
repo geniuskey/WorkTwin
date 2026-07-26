@@ -39,6 +39,9 @@ jobs:
       - name: Install dependencies
         run: pnpm --dir docs-site install --frozen-lockfile
 
+      - name: Typecheck
+        run: pnpm --dir docs-site typecheck
+
       - name: Build
         run: pnpm --dir docs-site build
 
