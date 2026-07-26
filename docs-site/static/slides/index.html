@@ -89,6 +89,12 @@
     .reveal { font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: var(--fg); }
     .reveal .slides { text-align: left; }
     .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+    /*
+     * reveal는 비중앙정렬(center:false)에서 슬라이드의 top을 지정하지 않아
+     * absolute 슬라이드가 "정적 위치"로 떨어진다. 앞 슬라이드가 하나라도 흐름에
+     * 남아 있으면 뒤 슬라이드가 화면 아래로 800px 밀려 보이지 않는다.
+     */
+    .reveal .slides > section { top: 0; }
     .reveal section, .reveal section :is(p, li, span, em, strong, h1, h2, h3, h4) { color: var(--fg); }
     /* 한글 어절이 중간에서 잘리지 않도록 — 코드 블록은 예외 */
     .reveal section :is(h1, h2, h3, h4, p, li, b, small) { word-break: keep-all; overflow-wrap: break-word; }
@@ -128,6 +134,60 @@
     .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
     .vfill > .chip { align-self: flex-start; }
     .vfill.center > .chip { align-self: center; }
+    /*
+     * 짧은 슬라이드는 vfill의 세로 중앙 정렬을 사용하지 않는다.
+     * 콘텐츠 높이와 무관하게 Reveal 800px 캔버스의 같은 y 좌표에서 시작한다.
+     */
+    .top-content {
+      box-sizing: border-box;
+      padding-top: 5.25rem;
+    }
+    .top-content.center > .chip { margin-left: auto; margin-right: auto; }
+
+    /* 생성 이미지 슬라이드의 카피도 동일한 상단 안전영역을 사용한다. */
+    .vfill.upper-safe {
+      justify-content: flex-start;
+      box-sizing: border-box;
+      padding-top: 5.25rem;
+      padding-bottom: 3.5rem;
+    }
+
+    /* 생성형 키 비주얼은 설명 차트 사이의 감정적 전환점에만 사용한다. */
+    /* position은 reveal의 absolute를 유지한다 — relative로 덮으면 슬라이드가 흐름에 남는다. */
+    .reveal section.visual-slide {
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .reveal section.visual-slide::before,
+    .reveal section.visual-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .reveal section.visual-slide::before {
+      z-index: 0;
+      background: var(--slide-image) center / cover no-repeat;
+      transform: scale(1.012);
+      animation: visualDrift 18s ease-in-out infinite alternate;
+    }
+    .reveal section.visual-slide::after {
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(6,8,15,.98) 0%, rgba(6,8,15,.8) 38%, rgba(6,8,15,.12) 72%),
+        linear-gradient(0deg, rgba(6,8,15,.52), transparent 45%);
+    }
+    .reveal section.visual-slide.visual-right-copy::after {
+      background:
+        linear-gradient(90deg, rgba(6,8,15,.12) 22%, rgba(6,8,15,.76) 65%, rgba(6,8,15,.98) 100%),
+        linear-gradient(0deg, rgba(6,8,15,.58), transparent 52%);
+    }
+    .visual-slide > .vfill { position: relative; z-index: 2; }
+    .visual-copy { width: 50%; }
+    .visual-right-copy .visual-copy { margin-left: auto; }
+    @keyframes visualDrift {
+      100% { transform: scale(1.035) translate3d(-.35%, -.25%, 0); }
+    }
 
     .reveal .grad {
       background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
@@ -279,6 +339,7 @@
     @media (prefers-reduced-motion: reduce) {
       body::before { animation: none; }
       .reveal .grad { animation: none; }
+      .reveal section.visual-slide::before { animation: none; }
       .autoshow { opacity: 1 !important; animation: none !important; }
     }
 
@@ -479,8 +540,8 @@
   <div class="slides">
 
     <!-- ============= 1. 타이틀 ============= -->
-    <section>
-      <div class="vfill">
+    <section class="visual-slide" style="--slide-image:url('../img/generated/mail-to-persona.webp')">
+      <div class="vfill visual-copy">
         <div class="chip">WORKTWIN · 개인 업무 에이전트</div>
         <h1 style="font-size:3.6rem;">내 메일함으로 만드는,<br/><span class="grad">나보다 나를 잘 아는</span> 에이전트</h1>
         <p class="small" style="color:#D5DAE8 !important; margin-top:.8rem;">
@@ -492,7 +553,7 @@
 
     <!-- ============= 2. 훅 ============= -->
     <section data-background-color="#0B0F1C">
-      <div class="vfill center">
+      <div class="top-content center">
         <div class="chip">WHY</div>
         <h2 style="font-size:3.4rem; text-align:center;">"그 메일,<br/><span class="accent3">다시 찾을 수 있나요?</span>"</h2>
         <p class="autoshow fade-up" style="text-align:center; margin-top:1.4rem; color:#D5DAE8 !important;">
@@ -504,7 +565,7 @@
 
     <!-- ============= 3. 훅 2 — 검색의 실패 ============= -->
     <section>
-      <div class="vfill">
+      <div class="top-content">
         <div class="chip">WHY</div>
         <h2>답은 <span class="accent">분명히 있는데</span>, 못 찾는다</h2>
         <div class="grid-3" style="margin-top:.8rem;">
@@ -712,7 +773,20 @@
       <aside class="notes">역할별로 판단 기준·어조·검색 범위가 달라진다는 점이 핵심. 부산물 이야기에서 청중이 가장 크게 반응하는 편.</aside>
     </section>
 
-    <!-- ============= 11. 시나리오 ============= -->
+    <!-- ============= 11. 핵심 가치 — 사전 리뷰 ============= -->
+    <section class="visual-slide" style="--slide-image:url('../img/generated/agent-pre-review.webp')">
+      <div class="vfill visual-copy upper-safe">
+        <div class="chip">WORKTWIN WEB · PRE-REVIEW</div>
+        <h2 style="font-size:3.15rem;">실제 보고 전에,<br/><span class="grad">세 관점을 먼저 만난다</span></h2>
+        <p class="small autoshow fade-up" style="color:#D5DAE8 !important; margin-top:1rem;">
+          동료와 리더의 WorkTwin이 같은 문서를 각자의 판단 기준으로 검토하고,<br/>
+          작성자는 질문과 충돌을 미리 확인합니다.
+        </p>
+      </div>
+      <aside class="notes">WorkTwin 웹의 핵심 장면. 사람을 대체하는 것이 아니라, 실제 사람과의 대화를 더 잘 준비하는 과정임을 강조한다.</aside>
+    </section>
+
+    <!-- ============= 12. 시나리오 ============= -->
     <section data-background-color="#0B0F1C">
       <div class="vfill">
         <div class="chip">SCENARIO · BEFORE / AFTER</div>
@@ -748,7 +822,7 @@
       <aside class="notes">기존에는 회의에서 질문과 누락을 처음 발견하지만, WorkTwin을 쓰면 회의 전에 관점을 반영하고 실제 회의는 결정에 집중한다.</aside>
     </section>
 
-    <!-- ============= 12. 다중 에이전트 리뷰 차트 ============= -->
+    <!-- ============= 13. 다중 에이전트 리뷰 차트 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">MULTI-AGENT REVIEW</div>
@@ -787,7 +861,7 @@
       <aside class="notes">단순 다수결이 아니라 누가 어떤 쟁점을 보고 있는지 비교한다. 공통 쟁점, 충돌, 미해결 질문이 실제 회의의 의제가 된다.</aside>
     </section>
 
-    <!-- ============= 13. 아키텍처 — 4탭 ============= -->
+    <!-- ============= 14. 아키텍처 — 4탭 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">ARCHITECTURE</div>
@@ -824,7 +898,7 @@
       <aside class="notes">원본 메일 처리는 로컬, 조직 협업은 선택적 웹 공유라는 경계를 강조한다.</aside>
     </section>
 
-    <!-- ============= 14. 아키텍처 — 신뢰 경계 ============= -->
+    <!-- ============= 15. 아키텍처 — 신뢰 경계 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">ARCHITECTURE · TRUST BOUNDARY</div>
@@ -867,7 +941,7 @@
       <aside class="notes">원본 메일은 개인 PC에 남고 사용자가 승인한 페르소나와 지식 범위만 웹으로 이동한다. 에이전트의 결과는 공식 결재가 아니라 회의 준비다.</aside>
     </section>
 
-    <!-- ============= 15. 프라이버시 ============= -->
+    <!-- ============= 16. 프라이버시 ============= -->
     <section data-background-color="#0E1220">
       <div class="vfill">
         <div class="chip">PRIVACY</div>
@@ -883,7 +957,7 @@
       <aside class="notes">프라이버시는 부가 기능이 아니라 아키텍처 결정의 출발점이었다는 점을 강조. 데스크톱 앱을 고른 이유와 연결.</aside>
     </section>
 
-    <!-- ============= 16. 로드맵 ============= -->
+    <!-- ============= 17. 로드맵 ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">ROADMAP</div>
@@ -906,7 +980,7 @@
       <aside class="notes">1단계가 MVP라는 점을 명확히. 4단계까지 다 만들어야 쓸모 있는 게 아니라는 메시지.</aside>
     </section>
 
-    <!-- ============= 17. 열린 질문 ============= -->
+    <!-- ============= 18. 열린 질문 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">OPEN QUESTIONS</div>
@@ -921,7 +995,7 @@
       <aside class="notes">열린 질문을 숨기지 않고 그대로 보여주는 것이 오히려 신뢰를 준다. 여기서 청중 의견을 받아도 좋다.</aside>
     </section>
 
-    <!-- ============= 18. 정리 ============= -->
+    <!-- ============= 19. 정리 ============= -->
     <section data-background-color="#0B0F1C">
       <div class="vfill center">
         <div class="chip">TAKEAWAY</div>
@@ -940,15 +1014,15 @@
       <aside class="notes">3줄 요약. quote는 천천히 읽어주고 잠깐 정적을 둔다.</aside>
     </section>
 
-    <!-- ============= 19. 클로징 ============= -->
-    <section>
-      <div class="vfill center">
+    <!-- ============= 20. 클로징 ============= -->
+    <section class="visual-slide visual-right-copy" style="--slide-image:url('../img/generated/human-decision-meeting.webp')">
+      <div class="vfill visual-copy upper-safe">
         <div class="chip">CLOSING</div>
-        <h2 style="font-size:3.2rem; text-align:center;">사람의 시간은 <span class="accent3">결정에</span></h2>
-        <p class="autoshow fade-up" style="text-align:center; margin-top:1.2rem; font-size:1.9rem;">
+        <h2 style="font-size:3.2rem;">사람의 시간은 <span class="accent3">결정에</span></h2>
+        <p class="autoshow fade-up" style="margin-top:1.2rem; font-size:1.75rem;">
           "이 보고서, 리더의 관점에서 미리 검토해봤나요?"
         </p>
-        <p class="autoshow fade-up" style="text-align:center; margin-top:1.4rem; color:#D5DAE8 !important;">
+        <p class="autoshow fade-up" style="margin-top:1.4rem; color:#D5DAE8 !important;">
           <span class="grad" style="font-size:1.6rem;">WorkTwin</span> 과 먼저 대화하고,<br/>
           실제 회의에서는 핵심 쟁점과 최종 결정에 집중합니다.
         </p>
@@ -956,7 +1030,7 @@
       <aside class="notes">첫 슬라이드의 훅과 대구를 이루며 순환 구조로 마무리한다.</aside>
     </section>
 
-    <!-- ============= 20. Q&A ============= -->
+    <!-- ============= 21. Q&A ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">WRAP-UP</div>

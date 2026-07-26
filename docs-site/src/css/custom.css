@@ -78,3 +78,28 @@
     border-radius: 14px;
   }
 }
+
+/* 발표와 문서가 같은 시각 언어를 공유하도록 생성형 키 비주얼을 정돈한다. */
+.theme-doc-markdown :is(
+    img[src*='mail-to-persona'],
+    img[src*='agent-pre-review'],
+    img[src*='human-decision-meeting']
+  ) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.75rem 0 2rem;
+  object-fit: cover;
+  border: 1px solid rgba(91, 63, 214, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 22px 55px rgba(22, 16, 55, 0.14);
+}
+
+[data-theme='dark'] .theme-doc-markdown :is(
+    img[src*='mail-to-persona'],
+    img[src*='agent-pre-review'],
+    img[src*='human-decision-meeting']
+  ) {
+  border-color: rgba(155, 130, 255, 0.24);
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.34);
+}

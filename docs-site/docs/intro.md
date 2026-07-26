@@ -11,6 +11,8 @@ description: WorkTwin이 무엇이고 이 문서를 어떻게 읽으면 좋은�
 
 > 수년간 쌓인 내 메일함으로 **나를 대신할 수 있는 에이전트(WorkTwin)** 를 만들고, 사람과 만나기 전에 서로의 WorkTwin과 먼저 협업하자.
 
+![메일 기록이 하나의 업무 페르소나로 형성되는 WorkTwin 개념 이미지](/img/generated/mail-to-persona.webp)
+
 WorkTwin은 두 개의 연결된 제품 면으로 구성됩니다.
 
 - **WorkTwin 데스크톱 앱**은 [Tauri](https://tauri.app/) 기반으로 동작합니다. 받은 메일함을 로컬 DB와 RAG(Retrieval-Augmented Generation) 벡터 DB로 색인하고, 보낸 메일함에서 답장 스타일·판단 기준·업무 역할을 추출해 개인 에이전트와 역할별 서브에이전트를 만듭니다.
