@@ -33,12 +33,6 @@ type Scenario = {
   projectTitle: string;
   fileName: string;
   fileMeta: string;
-  synthesis: string;
-  metrics: {
-    common: number;
-    conflicts: number;
-    unresolved: number;
-  };
   issues: Array<{
     label: string;
     reviewers: AgentId[];
@@ -83,9 +77,6 @@ const scenarios: Record<ScenarioId, Scenario> = {
     projectTitle: 'Project Nova · 투자 의사결정',
     fileName: 'Project_Nova_투자안_v4.pdf',
     fileMeta: '18페이지 · 의사결정 3건',
-    synthesis:
-      '단계별 출시 계획과 손실 상한을 추가한 뒤, 전략 목표와의 연결을 첫 페이지에서 명확히 설명하세요.',
-    metrics: {common: 3, conflicts: 2, unresolved: 1},
     issues: [
       {label: '단계별 출시 계획', reviewers: ['teamLead', 'director'], type: 'common'},
       {label: '투자 회수 기준', reviewers: ['director', 'finance'], type: 'common'},
@@ -123,9 +114,6 @@ const scenarios: Record<ScenarioId, Scenario> = {
     projectTitle: 'Project Nova · 출시 일정 변경',
     fileName: 'Nova_출시계획_v7.pdf',
     fileMeta: '12페이지 · 일정 변경 2건',
-    synthesis:
-      '고객 영향도를 기준으로 베타와 정식 출시를 분리하고, 품질 게이트와 대외 커뮤니케이션 책임자를 확정하세요.',
-    metrics: {common: 4, conflicts: 1, unresolved: 2},
     issues: [
       {label: '품질 게이트', reviewers: ['teamLead', 'director'], type: 'common'},
       {label: '고객 공지 시점', reviewers: ['director', 'finance'], type: 'conflict'},
@@ -163,9 +151,6 @@ const scenarios: Record<ScenarioId, Scenario> = {
     projectTitle: 'Platform Group · 조직 개편안',
     fileName: '플랫폼그룹_조직개편안_v3.pdf',
     fileMeta: '15페이지 · 역할 변경 6건',
-    synthesis:
-      '조직도보다 의사결정 권한과 협업 인터페이스를 먼저 정의하고, 전환 기간의 책임 공백을 별도 계획으로 관리하세요.',
-    metrics: {common: 3, conflicts: 3, unresolved: 2},
     issues: [
       {label: '의사결정 권한', reviewers: ['teamLead', 'director', 'finance'], type: 'common'},
       {label: '전환 인력 비용', reviewers: ['director', 'finance'], type: 'conflict'},
@@ -382,6 +367,29 @@ function ReviewDemo(): ReactNode {
   const active = agents.find((agent) => agent.id === activeAgent) ?? agents[0];
   const activeFeedback = scenario.feedback[active.id];
   const selectedAgents = agents.filter((agent) => selected.includes(agent.id));
+  const visibleIssues = scenario.issues
+    .map((issue) => ({
+      ...issue,
+      selectedReviewers: issue.reviewers.filter((id) => selected.includes(id)),
+    }))
+    .filter((issue) => issue.selectedReviewers.length > 0);
+  const reviewMetrics = {
+    common: visibleIssues.filter(
+      (issue) => issue.type === 'common' && issue.selectedReviewers.length > 1,
+    ).length,
+    conflicts: visibleIssues.filter(
+      (issue) => issue.type === 'conflict' && issue.selectedReviewers.length > 1,
+    ).length,
+    unresolved: visibleIssues.filter((issue) => issue.type === 'open').length,
+  };
+  const synthesis =
+    selectedAgents.length === 1
+      ? `${selectedAgents[0].name}의 주요 검토 항목: ${visibleIssues
+          .map((issue) => issue.label)
+          .join(', ')}`
+      : `선택한 ${selectedAgents.length}명의 주요 검토 항목: ${visibleIssues
+          .map((issue) => issue.label)
+          .join(', ')}`;
 
   const handleTabKeyDown = (
     event: ReactKeyboardEvent<HTMLButtonElement>,
@@ -488,15 +496,15 @@ function ReviewDemo(): ReactNode {
             </div>
             <div className={styles.reviewMetrics} aria-label="리뷰 결과 요약">
               <div>
-                <strong>{scenario.metrics.common}</strong>
+                <strong>{reviewMetrics.common}</strong>
                 <span>공통 쟁점</span>
               </div>
               <div>
-                <strong>{scenario.metrics.conflicts}</strong>
+                <strong>{reviewMetrics.conflicts}</strong>
                 <span>관점 충돌</span>
               </div>
               <div>
-                <strong>{scenario.metrics.unresolved}</strong>
+                <strong>{reviewMetrics.unresolved}</strong>
                 <span>미해결 질문</span>
               </div>
             </div>
@@ -561,22 +569,32 @@ function ReviewDemo(): ReactNode {
                 <span className={styles.feedbackType}>관점 매트릭스</span>
                 <strong>누가 같은 쟁점을 보고 있나요?</strong>
               </div>
-              <div className={styles.matrixAgents} aria-hidden="true">
-                {agents.map((agent) => (
+              <div
+                className={styles.matrixAgents}
+                aria-hidden="true"
+                style={{
+                  gridTemplateColumns: `repeat(${selectedAgents.length}, 1fr)`,
+                }}>
+                {selectedAgents.map((agent) => (
                   <span key={agent.id}>{agent.initials}</span>
                 ))}
               </div>
             </div>
             <div className={styles.matrixRows}>
-              {scenario.issues.map((issue) => (
+              {visibleIssues.map((issue) => (
                 <div key={issue.label} className={styles.matrixRow}>
                   <span>{issue.label}</span>
-                  <div className={styles.matrixDots} aria-label={`${issue.reviewers.length}명이 지적`}>
-                    {agents.map((agent) => (
+                  <div
+                    className={styles.matrixDots}
+                    aria-label={`${issue.selectedReviewers.length}명이 지적`}
+                    style={{
+                      gridTemplateColumns: `repeat(${selectedAgents.length}, 1fr)`,
+                    }}>
+                    {selectedAgents.map((agent) => (
                       <i
                         key={agent.id}
                         className={
-                          issue.reviewers.includes(agent.id)
+                          issue.selectedReviewers.includes(agent.id)
                             ? styles[`dot_${issue.type}`]
                             : ''
                         }
@@ -590,8 +608,12 @@ function ReviewDemo(): ReactNode {
           <div className={styles.aggregateStrip}>
             <span className={styles.aggregateIcon}>✦</span>
             <div>
-              <strong>여러 관점을 종합하면</strong>
-              <p>{scenario.synthesis}</p>
+              <strong>
+                {selectedAgents.length > 1
+                  ? '선택한 관점을 종합하면'
+                  : '선택한 관점을 요약하면'}
+              </strong>
+              <p>{synthesis}</p>
             </div>
           </div>
         </div>
@@ -676,15 +698,15 @@ export default function Home(): ReactNode {
 
         <section className={styles.demoSection} id="review-demo">
           <div className={styles.sectionIntro}>
-            <span className={styles.sectionKicker}>INTERACTIVE PREVIEW</span>
+            <span className={styles.sectionKicker}>INTERACTIVE CONCEPT PREVIEW</span>
             <Heading as="h2">
               필요한 관점을 선택하고,
               <br />
               <span>회의 전에 답을 준비하세요.</span>
             </Heading>
             <p>
-              아래 에이전트를 직접 선택해보세요. 같은 문서도 역할과 책임에 따라
-              전혀 다른 질문을 만듭니다.
+              정적 예시 데이터로 만든 콘셉트 프로토타입입니다. 아래 에이전트를
+              선택하면 역할과 책임에 따른 예상 질문과 쟁점 구성이 달라집니다.
             </p>
           </div>
           <ReviewDemo />
