@@ -144,9 +144,13 @@ const config: Config = {
           label: '발표 노트',
         },
         {
-          to: 'pathname:///slides/',
+          type: 'dropdown',
           position: 'left',
           label: '슬라이드',
+          items: [
+            {label: '전체 버전 (22장)', to: 'pathname:///slides/'},
+            {label: '10분 버전 (13장)', to: 'pathname:///slides/10min.html'},
+          ],
         },
         {
           href: 'https://github.com/geniuskey/WorkTwin',
@@ -169,7 +173,8 @@ const config: Config = {
         {
           title: '자료',
           items: [
-            {label: '슬라이드', to: 'pathname:///slides/'},
+            {label: '슬라이드 (전체 22장)', to: 'pathname:///slides/'},
+            {label: '슬라이드 (10분 13장)', to: 'pathname:///slides/10min.html'},
             {label: '발표 노트', to: '/docs/talk-notes'},
             {
               label: '원본 아이디어 메모 (draft.txt)',

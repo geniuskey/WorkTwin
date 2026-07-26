@@ -51,488 +51,7 @@
   <!-- Pretendard (variable, OFL) + JetBrains Mono (OFL) — base64 임베드, 외부 CDN 없음 -->
   <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
 
-  <style>
-    /* ===== 디자인 토큰 ===== */
-    :root {
-      --bg-0: #06080F;
-      --bg-1: #0E1220;
-      --bg-2: #161B30;
-      --fg: #FFFFFF;
-      --fg-soft: #B8BFD0;
-      --accent: #9B82FF;   /* 보라 — 주 강조 */
-      --accent-2: #2BEAD0; /* 청록 — 긍정/코드 */
-      --accent-3: #FF7A95; /* 분홍 — 경고/문제 */
-      --accent-4: #FFD46B; /* 노랑 — 주의/보조 */
-    }
-
-    html { color-scheme: dark; }
-    html, body { background: var(--bg-0) !important; }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%);
-      animation: bgFloat 18s ease-in-out infinite alternate;
-    }
-    @keyframes bgFloat { 100% { transform: translate(-2%, 2%) scale(1.05); } }
-    body::after {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-    }
-
-    .reveal { background: transparent; position: relative; z-index: 1; }
-    .reveal { font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: var(--fg); }
-    .reveal .slides { text-align: left; }
-    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
-    /*
-     * reveal는 비중앙정렬(center:false)에서 슬라이드의 top을 지정하지 않아
-     * absolute 슬라이드가 "정적 위치"로 떨어진다. 앞 슬라이드가 하나라도 흐름에
-     * 남아 있으면 뒤 슬라이드가 화면 아래로 800px 밀려 보이지 않는다.
-     */
-    .reveal .slides > section { top: 0; }
-    .reveal section, .reveal section :is(p, li, span, em, strong, h1, h2, h3, h4) { color: var(--fg); }
-    /* 한글 어절이 중간에서 잘리지 않도록 — 코드 블록은 예외 */
-    .reveal section :is(h1, h2, h3, h4, p, li, b, small) { word-break: keep-all; overflow-wrap: break-word; }
-
-    .reveal :is(h1, h2, h3, h4) {
-      font-weight: 800; letter-spacing: -0.02em; text-transform: none;
-      margin: 0 0 .4em 0; line-height: 1.15; color: var(--fg) !important;
-      text-shadow: 0 1px 0 rgba(0,0,0,.85), 0 2px 4px rgba(0,0,0,.55);
-    }
-    .reveal h1 { font-size: 4.2rem; }
-    .reveal h2 { font-size: 2.9rem; }
-    .reveal h3 { font-size: 2.0rem; }
-    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; text-shadow: 0 1px 2px rgba(0,0,0,.75); }
-    .reveal a { color: #5BFFE0 !important; }
-    .reveal em { color: #FFE08A !important; font-style: italic; }
-
-    .reveal .slide-number {
-      color: #E6D9FF; right: auto; left: 50%; bottom: 14px; transform: translateX(-50%);
-      background: rgba(20,22,44,.6); padding: 4px 14px; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .progress { color: #B5A1FF; }
-
-    /* ===== 유틸리티 ===== */
-    .reveal .accent  { color: #B5A1FF !important; }
-    .reveal .accent2 { color: #5BFFE0 !important; }
-    .reveal .accent3 { color: #FF94AC !important; }
-    .reveal .accent4 { color: #FFE08A !important; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .center { text-align: center; }
-    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .small { font-size: 1.18rem; }
-    .tiny  { font-size: 1.0rem; }
-    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    .vfill > .chip { align-self: flex-start; }
-    .vfill.center > .chip { align-self: center; }
-    /*
-     * 짧은 슬라이드는 vfill의 세로 중앙 정렬을 사용하지 않는다.
-     * 콘텐츠 높이와 무관하게 Reveal 800px 캔버스의 같은 y 좌표에서 시작한다.
-     */
-    .top-content {
-      box-sizing: border-box;
-      padding-top: 5.25rem;
-    }
-    .top-content.center > .chip { margin-left: auto; margin-right: auto; }
-
-    /* 생성 이미지 슬라이드의 카피도 동일한 상단 안전영역을 사용한다. */
-    .vfill.upper-safe {
-      justify-content: flex-start;
-      box-sizing: border-box;
-      padding-top: 5.25rem;
-      padding-bottom: 3.5rem;
-    }
-
-    /* 생성형 키 비주얼은 설명 차트 사이의 감정적 전환점에만 사용한다. */
-    /* position은 reveal의 absolute를 유지한다 — relative로 덮으면 슬라이드가 흐름에 남는다. */
-    .reveal section.visual-slide {
-      isolation: isolate;
-      overflow: hidden;
-    }
-    .reveal section.visual-slide::before,
-    .reveal section.visual-slide::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-    .reveal section.visual-slide::before {
-      z-index: 0;
-      background: var(--slide-image) center / cover no-repeat;
-      transform: scale(1.012);
-      animation: visualDrift 18s ease-in-out infinite alternate;
-    }
-    .reveal section.visual-slide::after {
-      z-index: 1;
-      background:
-        linear-gradient(90deg, rgba(6,8,15,.98) 0%, rgba(6,8,15,.8) 38%, rgba(6,8,15,.12) 72%),
-        linear-gradient(0deg, rgba(6,8,15,.52), transparent 45%);
-    }
-    .reveal section.visual-slide.visual-right-copy::after {
-      background:
-        linear-gradient(90deg, rgba(6,8,15,.12) 22%, rgba(6,8,15,.76) 65%, rgba(6,8,15,.98) 100%),
-        linear-gradient(0deg, rgba(6,8,15,.58), transparent 52%);
-    }
-    .visual-slide > .vfill { position: relative; z-index: 2; }
-    .visual-copy { width: 50%; }
-    .visual-right-copy .visual-copy { margin-left: auto; }
-    @keyframes visualDrift {
-      100% { transform: scale(1.035) translate3d(-.35%, -.25%, 0); }
-    }
-
-    .reveal .grad {
-      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
-      background-size: 250% 250% !important;
-      -webkit-background-clip: text !important; background-clip: text !important;
-      color: transparent !important;
-      animation: gradMove 7s ease infinite;
-      font-weight: 800;
-      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
-      text-shadow: 0 1px 0 rgba(0,0,0,0.5) !important;
-    }
-    @keyframes gradMove { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-
-    .chip {
-      display: inline-block; padding: .35em 1em; border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace; font-size: .95rem; font-weight: 700;
-      letter-spacing: .05em; color: var(--fg) !important;
-      background: #2A2150; border: 1px solid rgba(155,130,255,.8); margin-bottom: 1.5rem;
-    }
-    .pill {
-      display: inline-block; padding: .35em .9em; border-radius: 999px;
-      background: #2A2150; border: 1px solid rgba(155,130,255,.8);
-      color: #E1D9FF !important; font-size: 1.02rem; font-weight: 700;
-    }
-    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,.85); color: #C5FFF5 !important; }
-    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,.85); color: #FFD0DA !important; }
-    .pill.amber { background: #463817; border-color: rgba(255,212,107,.85); color: #FFEFC2 !important; }
-
-    .card {
-      background: linear-gradient(160deg, rgba(40,30,80,.55), rgba(20,50,60,.45));
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(155,130,255,.45); border-radius: 18px;
-      padding: 1.6rem 1.8rem;
-      box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.10);
-      transition: transform .4s ease, border-color .4s ease;
-    }
-    .card:hover { transform: translateY(-4px); border-color: rgba(155,130,255,.9); }
-    .card h3 { font-size: 1.5rem; margin: 0 0 .8rem 0; }
-    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
-    .card.bad  { border-color: rgba(255,122,149,.55); background: linear-gradient(160deg, rgba(80,25,45,.5), rgba(45,18,35,.45)); }
-    .card.good { border-color: rgba(43,234,208,.6); background: linear-gradient(160deg, rgba(15,60,55,.55), rgba(12,42,48,.45)); }
-    .card.amber { border-color: rgba(255,212,107,.55); background: linear-gradient(160deg, rgba(70,56,23,.55), rgba(42,34,18,.45)); }
-
-    .quote {
-      font-size: 1.7rem; line-height: 1.5; padding: 1.4rem 1.8rem;
-      border-left: 4px solid var(--accent-2); background: #131829;
-      border-radius: 0 12px 12px 0; color: var(--fg) !important; font-style: italic;
-    }
-    .quote * { color: var(--fg) !important; }
-    .quote .grad { color: transparent !important; }
-
-    pre.code {
-      background: #131829; border: 1px solid rgba(255,255,255,.16); border-radius: 14px;
-      padding: 1.1rem 1.3rem; font-family: 'JetBrains Mono', monospace;
-      font-size: 1.02rem; line-height: 1.6; overflow-x: auto; color: var(--fg);
-      margin: 0; white-space: pre-wrap;
-    }
-    .code .kw { color: var(--accent); font-weight: 600; }
-    .code .st { color: var(--accent-2); }
-    .code .cm { color: #E6D9FF; font-style: italic; }
-    .code .nm { color: var(--accent-4); }
-
-    .prompt-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(38,30,82,.72), rgba(16,22,44,.72));
-      border: 1.5px solid rgba(155,130,255,.65); border-radius: 16px;
-      padding: 1rem 1.25rem 1.1rem; margin: .7rem 0;
-      box-shadow: 0 24px 48px -22px rgba(0,0,0,.6);
-    }
-    .prompt-card .pc-label {
-      display: flex; align-items: center; gap: .5rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
-      letter-spacing: .06em; color: #CBBDFF !important; margin-bottom: .5rem;
-    }
-    .prompt-card pre.code {
-      border: 0; background: rgba(6,8,15,.55);
-      font-family: inherit; font-size: 1.32rem; font-weight: 600;
-      line-height: 1.6; word-break: keep-all;
-    }
-    .copy-btn {
-      position: absolute; top: 10px; right: 12px;
-      border: 1px solid rgba(155,130,255,.55); background: rgba(20,22,44,.85);
-      color: #E1D9FF; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
-      font-size: .78rem; font-weight: 700; padding: 4px 12px; cursor: pointer;
-      opacity: .7; transition: opacity .25s ease;
-    }
-    .copy-btn:hover { opacity: 1; }
-
-    .flow { display: flex; align-items: stretch; gap: .6rem; }
-    .flow .fstep {
-      flex: 1; border: 1.5px solid rgba(155,130,255,.5); border-radius: 14px;
-      background: rgba(42,33,80,.35); padding: .8rem .9rem; text-align: center;
-      display: flex; flex-direction: column; gap: .25rem; align-items: center; justify-content: center;
-    }
-    .flow .fstep .ic { font-size: 1.7rem; }
-    .flow .fstep b { font-size: 1.08rem; }
-    .flow .fstep small { font-size: .88rem; color: var(--fg-soft) !important; }
-    .flow .farr { align-self: center; font-size: 1.5rem; color: #7DFFDF !important; flex: 0 0 auto; }
-
-    /* 4탭 구조 표현 — 앱 목업 */
-    .tabs {
-      display: flex; gap: .5rem; border-bottom: 1.5px solid rgba(155,130,255,.35);
-      padding-bottom: .6rem; margin-bottom: 1.1rem;
-    }
-    .tabs .tab {
-      flex: 1; text-align: center; padding: .55rem .5rem; border-radius: 10px 10px 0 0;
-      background: rgba(42,33,80,.3); border: 1px solid rgba(155,130,255,.3); border-bottom: 0;
-      font-size: 1.05rem; font-weight: 700; color: var(--fg-soft) !important;
-    }
-    .tabs .tab.on {
-      background: rgba(155,130,255,.22); border-color: rgba(155,130,255,.8);
-      color: var(--fg) !important;
-    }
-
-    /* 데이터 파이프라인 세로 흐름 */
-    .pipe { display: flex; flex-direction: column; gap: .5rem; }
-    .pipe .prow {
-      display: flex; align-items: center; gap: 1rem;
-      border: 1.5px solid rgba(155,130,255,.4); border-radius: 12px;
-      background: rgba(42,33,80,.28); padding: .65rem 1.1rem;
-    }
-    .pipe .prow .pn {
-      flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 50%;
-      background: rgba(155,130,255,.25); border: 1px solid rgba(155,130,255,.7);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: .95rem;
-    }
-    .pipe .prow b { font-size: 1.16rem; flex: 0 0 12rem; }
-    .pipe .prow small { font-size: 1rem; color: var(--fg-soft) !important; }
-
-    .autoshow { opacity: 0; }
-    section.present .autoshow.fade-up    { animation: asFadeUp .6s ease forwards; }
-    section.present .autoshow.fade-in    { animation: asFadeIn .6s ease forwards; }
-    section.present .autoshow.fade-left  { animation: asFadeLeft .6s ease forwards; }
-    section.present .autoshow.fade-right { animation: asFadeRight .6s ease forwards; }
-    section.present .autoshow.zoom-in    { animation: asZoomIn .6s ease forwards; }
-    @keyframes asFadeUp    { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
-    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-26px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeRight { from { opacity:0; transform: translateX(26px); } to { opacity:1; transform:none; } }
-    @keyframes asZoomIn    { from { opacity:0; transform: scale(.85); } to { opacity:1; transform:scale(1); } }
-    .autoshow:nth-child(1) { animation-delay: .05s; }
-    .autoshow:nth-child(2) { animation-delay: .2s; }
-    .autoshow:nth-child(3) { animation-delay: .35s; }
-    .autoshow:nth-child(4) { animation-delay: .5s; }
-    .autoshow:nth-child(5) { animation-delay: .65s; }
-    .autoshow:nth-child(6) { animation-delay: .8s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
-      .reveal .grad { animation: none; }
-      .reveal section.visual-slide::before { animation: none; }
-      .autoshow { opacity: 1 !important; animation: none !important; }
-    }
-
-    /* ===== 미니 플로우 (좁은 다단계 흐름 — RAG / 스킬 파이프라인) ===== */
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-    .flow.mini { gap: .35rem; }
-    .flow.mini .fstep { padding: .7rem .45rem; border-radius: 12px; gap: .2rem; }
-    .flow.mini .fstep .ic { font-size: 1.5rem; }
-    .flow.mini .fstep b { font-size: 1.0rem; }
-    .flow.mini .fstep small { font-size: .82rem; line-height: 1.3; }
-    .flow.mini .farr { font-size: 1.15rem; }
-    .flow.mini .fstep.hl { border-color: rgba(43,234,208,.85); background: rgba(15,60,55,.42); box-shadow: 0 0 22px -4px rgba(43,234,208,.4); }
-    .flow-cap {
-      display: block; text-align: center; margin-top: .35rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .82rem; letter-spacing: .04em;
-      color: #9BA6C0 !important;
-    }
-
-    /* ===== 데스크톱 앱 목업 창 ===== */
-    .window {
-      border: 1px solid rgba(155,130,255,.5); border-radius: 16px; overflow: hidden;
-      background: rgba(12,16,32,.78);
-      box-shadow: 0 30px 60px -20px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08);
-    }
-    .window .win-bar {
-      display: flex; align-items: center; gap: .5rem;
-      padding: .55rem .95rem; background: rgba(30,24,60,.82);
-      border-bottom: 1px solid rgba(155,130,255,.3);
-    }
-    .window .win-bar .dot { width: .78rem; height: .78rem; border-radius: 50%; flex: 0 0 auto; }
-    .window .win-bar .dot.r { background: #FF5F57; }
-    .window .win-bar .dot.y { background: #FEBC2E; }
-    .window .win-bar .dot.g { background: #28C840; }
-    .window .win-bar .win-title {
-      margin-left: .6rem; font-family: 'JetBrains Mono', monospace;
-      font-size: .92rem; font-weight: 700; color: #CBBDFF !important;
-    }
-    .window .win-body { padding: 1rem 1.2rem 1.2rem; }
-    .window .tabs { margin: 0 0 1rem; }
-    .chat { display: flex; flex-direction: column; gap: .65rem; }
-    .chat .bubble {
-      max-width: 82%; padding: .7rem 1.05rem; border-radius: 16px;
-      font-size: 1.12rem; line-height: 1.55;
-    }
-    .chat .bubble.me {
-      align-self: flex-end; border-bottom-right-radius: 5px;
-      background: rgba(155,130,255,.22); border: 1px solid rgba(155,130,255,.55);
-    }
-    .chat .bubble.ai {
-      align-self: flex-start; border-bottom-left-radius: 5px;
-      background: rgba(43,234,208,.12); border: 1px solid rgba(43,234,208,.45);
-    }
-    .chat .cite {
-      display: inline-block; margin-top: .5rem; font-family: 'JetBrains Mono', monospace;
-      font-size: .82rem; font-weight: 700; color: #7DFFDF !important;
-      border: 1px solid rgba(43,234,208,.5); border-radius: 999px; padding: 2px 10px;
-    }
-    .mini-legend {
-      display: flex; align-items: flex-start; gap: .6rem;
-      border: 1px solid rgba(155,130,255,.32); border-radius: 12px;
-      background: rgba(42,33,80,.28); padding: .7rem .85rem;
-    }
-    .mini-legend .lic { font-size: 1.35rem; flex: 0 0 auto; line-height: 1.2; }
-    .mini-legend b { font-size: 1.05rem; display: block; }
-    .mini-legend small { font-size: .88rem; color: var(--fg-soft) !important; line-height: 1.3; }
-
-    /* ===== Before / WorkTwin / After 비교 차트 ===== */
-    .meeting-chart {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
-      margin-top: .8rem;
-    }
-    .meeting-lane {
-      position: relative; overflow: hidden;
-      border: 1px solid rgba(255,255,255,.14); border-radius: 18px;
-      background: rgba(12,16,30,.72); padding: 1.1rem 1.2rem;
-    }
-    .meeting-lane.before { border-color: rgba(255,122,149,.42); }
-    .meeting-lane.after { border-color: rgba(43,234,208,.5); }
-    .meeting-lane .lane-head {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: .9rem;
-    }
-    .meeting-lane .lane-head b { font-size: 1.1rem; }
-    .meeting-lane .lane-score {
-      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800;
-      padding: .25rem .65rem; border-radius: 999px; background: rgba(255,255,255,.07);
-    }
-    .meeting-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
-    .meeting-step {
-      min-height: 6.2rem; display: flex; flex-direction: column; justify-content: center; gap: .3rem;
-      border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: .65rem;
-      background: rgba(255,255,255,.035); text-align: center;
-    }
-    .meeting-step i { font-style: normal; font-size: 1.25rem; }
-    .meeting-step b { font-size: .9rem; }
-    .meeting-step small { font-size: .73rem; color: var(--fg-soft) !important; line-height: 1.3; }
-    .meeting-lane.before .meeting-step:last-child { border-color: rgba(255,122,149,.42); }
-    .meeting-lane.after .meeting-step:nth-child(2) { border-color: rgba(43,234,208,.52); background: rgba(43,234,208,.08); }
-    .meeting-chart-note {
-      display: flex; justify-content: center; align-items: center; gap: .75rem;
-      margin-top: .8rem; color: #D7DCE8 !important; font-size: 1.03rem !important;
-    }
-    .meeting-chart-note .gain {
-      font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #5BFFE0 !important;
-    }
-
-    /* ===== 다중 에이전트 관점 수렴 차트 ===== */
-    .review-convergence {
-      display: grid; grid-template-columns: 1.25fr .75fr; gap: 1rem; margin-top: .7rem;
-    }
-    .review-matrix, .review-summary {
-      border: 1px solid rgba(155,130,255,.38); border-radius: 16px;
-      background: rgba(12,16,30,.75); padding: 1rem 1.15rem;
-    }
-    .review-matrix .matrix-head, .review-matrix .matrix-line {
-      display: grid; grid-template-columns: 1fr repeat(3, 5rem); align-items: center;
-      min-height: 2.65rem;
-    }
-    .review-matrix .matrix-head {
-      border-bottom: 1px solid rgba(255,255,255,.12);
-      color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; font-size: .77rem;
-    }
-    .review-matrix .matrix-line { border-bottom: 1px solid rgba(255,255,255,.07); }
-    .review-matrix .matrix-line:last-child { border-bottom: 0; }
-    .review-matrix .matrix-line > span:first-child { font-size: .93rem; font-weight: 700; }
-    .review-matrix :is(.matrix-head, .matrix-line) > span:not(:first-child) { text-align: center; }
-    .signal {
-      display: inline-block; width: .72rem; height: .72rem; border-radius: 50%;
-      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
-    }
-    .signal.on { background: var(--accent); border-color: transparent; box-shadow: 0 0 14px rgba(155,130,255,.65); }
-    .signal.warn { background: var(--accent-4); border-color: transparent; box-shadow: 0 0 14px rgba(255,212,107,.55); }
-    .signal.open { background: var(--accent-2); border-color: transparent; box-shadow: 0 0 14px rgba(43,234,208,.55); }
-    .chart-legend {
-      display: flex; justify-content: center; align-items: center; gap: 1.4rem;
-      margin-top: .8rem; color: #9BA6C0 !important;
-    }
-    .chart-legend span { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: #9BA6C0 !important; }
-    .chart-legend .signal { width: .58rem; height: .58rem; }
-    .review-summary { display: flex; flex-direction: column; justify-content: center; gap: .7rem; }
-    .summary-metric {
-      display: grid; grid-template-columns: 3.2rem 1fr; gap: .7rem; align-items: center;
-      padding: .65rem .8rem; border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
-      background: rgba(255,255,255,.03);
-    }
-    .summary-metric strong {
-      font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; color: #CBBDFF !important;
-      font-variant-numeric: tabular-nums;
-    }
-    .summary-metric:nth-child(2) strong { color: #FFE08A !important; }
-    .summary-metric:nth-child(3) strong { color: #5BFFE0 !important; }
-    .summary-metric span { font-size: .87rem; color: var(--fg-soft) !important; }
-    .summary-verdict {
-      margin-top: .15rem; padding: .75rem; border-left: 3px solid var(--accent-2);
-      border-radius: 0 10px 10px 0; background: rgba(43,234,208,.08);
-      font-size: .86rem; line-height: 1.45;
-    }
-
-    /* ===== 로컬 → 승인 경계 → 웹 협업 아키텍처 차트 ===== */
-    .trust-arch {
-      display: grid; grid-template-columns: 1fr 6rem 1fr 6rem .72fr;
-      gap: .6rem; align-items: stretch; margin-top: .7rem;
-    }
-    .arch-zone {
-      display: flex; flex-direction: column; gap: .55rem;
-      border: 1px solid rgba(155,130,255,.38); border-radius: 16px;
-      background: rgba(12,16,30,.72); padding: .9rem;
-    }
-    .arch-zone.local { border-color: rgba(155,130,255,.5); }
-    .arch-zone.web { border-color: rgba(43,234,208,.45); }
-    .arch-zone.human { border-color: rgba(255,212,107,.42); justify-content: center; }
-    .arch-zone .zone-label {
-      font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 800;
-      color: #9BA6C0 !important; letter-spacing: .05em;
-    }
-    .arch-node {
-      border: 1px solid rgba(255,255,255,.12); border-radius: 11px;
-      background: rgba(255,255,255,.04); padding: .58rem .68rem;
-    }
-    .arch-node b { display: block; font-size: .9rem; margin-bottom: .15rem; }
-    .arch-node small { display: block; font-size: .72rem; color: var(--fg-soft) !important; line-height: 1.35; }
-    .arch-gate {
-      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .45rem;
-      text-align: center;
-    }
-    .arch-gate .gate-line { width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-    .arch-gate .gate-icon {
-      display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-      border: 1px solid rgba(43,234,208,.55); border-radius: 50%;
-      background: #0D3D38; font-size: 1rem;
-    }
-    .arch-gate b { font-size: .72rem; color: #C5FFF5 !important; }
-    .arch-gate small { font-size: .64rem; color: #9BA6C0 !important; line-height: 1.25; }
-  </style>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -898,7 +417,102 @@
       <aside class="notes">원본 메일 처리는 로컬, 조직 협업은 선택적 웹 공유라는 경계를 강조한다.</aside>
     </section>
 
-    <!-- ============= 15. 아키텍처 — 신뢰 경계 ============= -->
+    <!-- ============= 15. 아키텍처 — 두 제품 면의 시스템 구성 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">ARCHITECTURE · SYSTEM</div>
+        <h2>두 제품 면이 <span class="grad">승인 경계</span>로 만난다</h2>
+        <div class="sys-arch autoshow fade-up">
+          <div class="sys-col">
+            <div class="sys-head">
+              <b>🖥️ 데스크톱 앱</b>
+              <small>Tauri · 개인 PC</small>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">UI</span>
+              <div class="layer-items">
+                <span>🔄 동기화</span><span>📬 메일함</span><span>💬 챗봇</span><span>⚙️ 설정</span>
+              </div>
+            </div>
+            <div class="sys-layer core">
+              <span class="layer-tag">AGENT</span>
+              <div class="layer-items">
+                <span>🎭 개인 WorkTwin</span><span>🧩 역할별 Sub-agent</span><span>✍️ 답장 Agent Skill</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">분석</span>
+              <div class="layer-items">
+                <span>📊 분류 · 주제 정리</span><span>🧠 판단 패턴 추출</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">DATA</span>
+              <div class="layer-items">
+                <span>🗂️ 로컬 DB · 원본/메타</span><span>🔎 RAG 벡터 DB</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">SOURCE</span>
+              <div class="layer-items">
+                <span>📥 메일 계정 연동 · IMAP / Graph</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-gate sys-gate">
+            <span class="gate-icon">🔐</span>
+            <b>사용자 공유 승인</b>
+            <span class="gate-flow">▶ 승인 범위 전송</span>
+            <span class="gate-flow back">◀ 리뷰 결과 회수</span>
+            <small>원본 메일과 첨부는<br/>경계를 넘지 않음</small>
+          </div>
+
+          <div class="sys-col web">
+            <div class="sys-head">
+              <b>🌐 WorkTwin 웹</b>
+              <small>조직 협업 공간</small>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">UI</span>
+              <div class="layer-items">
+                <span>🤝 리뷰 워크스페이스</span><span>📋 쟁점 보드</span>
+              </div>
+            </div>
+            <div class="sys-layer core">
+              <span class="layer-tag">AGENT</span>
+              <div class="layer-items">
+                <span>👥 에이전트 레지스트리</span><span>✦ 다중 에이전트 챗봇</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">리뷰</span>
+              <div class="layer-items">
+                <span>🔀 관점 비교 · 수렴</span><span>❓ 예상 질문 · 반대 의견</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">DATA</span>
+              <div class="layer-items">
+                <span>📄 안건 문서</span><span>🎫 공유된 페르소나</span><span>🧾 접근 로그</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">ORG</span>
+              <div class="layer-items">
+                <span>🏢 조직 계정 · 권한</span><span>🔒 문서별 격리</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="small autoshow fade-up" style="text-align:center; margin-top:.7rem; color:#B8BFD0 !important;">
+          메일함을 서버로 복제하지 않습니다 — 넘어가는 것은 <b class="accent">에이전트와 승인된 지식 범위</b>뿐입니다.
+        </p>
+      </div>
+      <aside class="notes">왼쪽은 개인 PC에서 도는 Tauri 앱, 오른쪽은 조직이 함께 쓰는 웹. 두 면은 가운데 승인 경계로만 연결된다는 점을 손으로 짚어준다. 아래에서 위로 읽으면 메일 수집 → 분석 → 에이전트 → UI 순서다.</aside>
+    </section>
+
+    <!-- ============= 16. 아키텍처 — 신뢰 경계 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">ARCHITECTURE · TRUST BOUNDARY</div>
@@ -941,7 +555,7 @@
       <aside class="notes">원본 메일은 개인 PC에 남고 사용자가 승인한 페르소나와 지식 범위만 웹으로 이동한다. 에이전트의 결과는 공식 결재가 아니라 회의 준비다.</aside>
     </section>
 
-    <!-- ============= 16. 프라이버시 ============= -->
+    <!-- ============= 17. 프라이버시 ============= -->
     <section data-background-color="#0E1220">
       <div class="vfill">
         <div class="chip">PRIVACY</div>
@@ -957,7 +571,7 @@
       <aside class="notes">프라이버시는 부가 기능이 아니라 아키텍처 결정의 출발점이었다는 점을 강조. 데스크톱 앱을 고른 이유와 연결.</aside>
     </section>
 
-    <!-- ============= 17. 로드맵 ============= -->
+    <!-- ============= 18. 로드맵 ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">ROADMAP</div>
@@ -980,7 +594,7 @@
       <aside class="notes">1단계가 MVP라는 점을 명확히. 4단계까지 다 만들어야 쓸모 있는 게 아니라는 메시지.</aside>
     </section>
 
-    <!-- ============= 18. 열린 질문 ============= -->
+    <!-- ============= 19. 열린 질문 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">OPEN QUESTIONS</div>
@@ -995,7 +609,7 @@
       <aside class="notes">열린 질문을 숨기지 않고 그대로 보여주는 것이 오히려 신뢰를 준다. 여기서 청중 의견을 받아도 좋다.</aside>
     </section>
 
-    <!-- ============= 19. 정리 ============= -->
+    <!-- ============= 20. 정리 ============= -->
     <section data-background-color="#0B0F1C">
       <div class="vfill center">
         <div class="chip">TAKEAWAY</div>
@@ -1014,7 +628,7 @@
       <aside class="notes">3줄 요약. quote는 천천히 읽어주고 잠깐 정적을 둔다.</aside>
     </section>
 
-    <!-- ============= 20. 클로징 ============= -->
+    <!-- ============= 21. 클로징 ============= -->
     <section class="visual-slide visual-right-copy" style="--slide-image:url('../img/generated/human-decision-meeting.webp')">
       <div class="vfill visual-copy upper-safe">
         <div class="chip">CLOSING</div>
@@ -1030,7 +644,7 @@
       <aside class="notes">첫 슬라이드의 훅과 대구를 이루며 순환 구조로 마무리한다.</aside>
     </section>
 
-    <!-- ============= 21. Q&A ============= -->
+    <!-- ============= 22. Q&A ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">WRAP-UP</div>

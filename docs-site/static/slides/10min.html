@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkTwin — 10분 발표 버전</title>
+
+  <meta name="description" content="메일함으로 업무 페르소나를 만들고 동료·리더의 에이전트와 사전 리뷰하는 WorkTwin, 10분 발표용 축약 덱." />
+  <!-- 전체 버전(/slides/)의 축약본이므로 색인에서 제외한다. -->
+  <meta name="robots" content="noindex, follow" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYgMTBoMjB2MTJINnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTYgMTFsMTAgNyAxMC03IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==" />
+
+  <!-- reveal.js 5.1.0 (MIT, Hakim El Hattab) — 오프라인 발표 대비 로컬 vendor 사용 -->
+  <link rel="stylesheet" href="../vendor/reveal/reveal.css">
+  <!-- Pretendard (variable, OFL) + JetBrains Mono (OFL) — base64 임베드, 외부 CDN 없음 -->
+  <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
+
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============= 1. 타이틀 · 0:00 ============= -->
+    <section class="visual-slide" style="--slide-image:url('../img/generated/mail-to-persona.webp')">
+      <div class="vfill visual-copy">
+        <div class="chip">WORKTWIN · 개인 업무 에이전트</div>
+        <h1 style="font-size:3.6rem;">내 메일함으로 만드는,<br/><span class="grad">나보다 나를 잘 아는</span> 에이전트</h1>
+        <p class="small" style="color:#D5DAE8 !important; margin-top:.8rem;">
+          수년간 쌓인 메일함은 내가 어떤 일을 어떻게 해왔는지에 대한 가장 촘촘한 기록입니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 0:00–0:30 · 한 문장으로 시작한다: "이미 갖고 있는 데이터로 나를 대신할 에이전트를 만드는 이야기입니다." 자기소개는 최소로.</aside>
+    </section>
+
+    <!-- ============= 2. 훅 · 0:30 ============= -->
+    <section data-background-color="#0B0F1C">
+      <div class="top-content center">
+        <div class="chip">WHY</div>
+        <h2 style="font-size:3.4rem; text-align:center;">"그 메일,<br/><span class="accent3">다시 찾을 수 있나요?</span>"</h2>
+        <p class="autoshow fade-up" style="text-align:center; margin-top:1.4rem; color:#D5DAE8 !important;">
+          3년 전 그 프로젝트에서, 나는 그 이슈에 뭐라고 답했을까요?
+        </p>
+      </div>
+      <aside class="notes">⏱ 0:30–1:15 · "최근에 옛날 메일 찾다가 포기하신 분?" 손을 들게 하고 반응만 받고 바로 넘어간다. 10분 발표에서는 여기서 길어지지 않도록 주의.</aside>
+    </section>
+
+    <!-- ============= 3. 문제 — 자산인데 못 꺼낸다 · 1:15 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">PROBLEM</div>
+        <h2>메일함은 <span class="grad">자산</span>인데, 꺼낼 수가 없다</h2>
+        <div class="grid-2" style="margin-top:.7rem; align-items:stretch;">
+          <div class="card autoshow fade-left">
+            <h3>💎 이미 남아 있는 것</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin:.1rem 0 .9rem;">
+              <span class="pill">🎭 맡아온 역할</span>
+              <span class="pill">⚖️ 판단 기준</span>
+              <span class="pill">🔁 답장 패턴</span>
+            </div>
+            <p>사람의 기억은 미화되지만, 메일은 <em>그 순간 실제로 무엇을 했는지</em>를 그대로 남깁니다.</p>
+          </div>
+          <div class="card bad autoshow fade-right">
+            <h3>😫 그런데 비활성 상태다</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin:.1rem 0 .9rem;">
+              <span class="pill pink">🔍 키워드가 기억 안 남</span>
+              <span class="pill pink">📚 결과가 너무 많음</span>
+              <span class="pill pink">🧩 맥락이 흩어짐</span>
+            </div>
+            <p>검색은 되는데 <em>찾아지지가 않습니다</em>. 게다가 업무 메일은 외부 SaaS에 통째로 맡기기도 어렵습니다.</p>
+          </div>
+        </div>
+        <p class="autoshow fade-up" style="text-align:center; margin-top:1.1rem;">
+          가장 촘촘한 업무 기록이 <span class="accent3">검색창 뒤에 잠들어</span> 있습니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 1:15–2:30 · 왼쪽은 "있다", 오른쪽은 "못 쓴다". 오른쪽 마지막 문장(외부 SaaS)이 뒤의 프라이버시 슬라이드 복선이다.</aside>
+    </section>
+
+    <!-- ============= 4. 개념 — 한 문장 정의 · 2:30 ============= -->
+    <section data-background-color="#0E1220">
+      <div class="vfill center">
+        <div class="chip">CONCEPT</div>
+        <h2 style="font-size:3.2rem; text-align:center;">WorkTwin</h2>
+        <p class="quote autoshow fade-up" style="max-width:1000px; margin:1.2rem auto 0;">
+          메일함에서 나의 업무 페르소나를 만들고,<br/>
+          동료와 리더의 에이전트와 <b class="accent">실제 회의 전에 먼저 협업</b>하는 시스템
+        </p>
+        <p class="small autoshow fade-up" style="text-align:center; margin-top:1.4rem; color:#B8BFD0 !important;">
+          개인의 업무 쌍둥이를 만드는 데스크톱 앱과, 에이전트들이 만나는 웹으로 구성됩니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 2:30–3:15 · 이름 그대로 "업무상의 나(Work)"를 복제한 "쌍둥이(Twin)". 한 문장 정의를 또박또박 읽어준다. 이 덱에서 가장 중요한 한 장.</aside>
+    </section>
+
+    <!-- ============= 5. 개인 에이전트 — 세 갈래 · 3:15 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">CONCEPT · 개인 에이전트</div>
+        <h2>세 갈래로 <span class="grad">업무 페르소나</span>를 만든다</h2>
+        <div class="grid-3" style="margin-top:.7rem;">
+          <div class="card good autoshow fade-up">
+            <span class="pill green" style="margin-bottom:.7rem;">축 1 · 아는 것</span>
+            <h3>📥 받은 메일함 → RAG</h3>
+            <p>키워드가 아니라 <b class="accent2">의미</b>로 찾아, 근거 메일과 함께 답합니다.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill" style="margin-bottom:.7rem;">축 2 · 답하는 것</span>
+            <h3>✍️ 보낸 메일함 → Skill</h3>
+            <p>반복되는 요청은 <b class="accent">내 어조의 초안</b>으로. 어려운 판단은 사람 몫으로 남깁니다.</p>
+          </div>
+          <div class="card amber autoshow fade-up">
+            <span class="pill amber" style="margin-bottom:.7rem;">축 3 · 맡은 것</span>
+            <h3>🎭 메일함 전체 → 역할</h3>
+            <p>역할별로 판단 기준이 갈립니다. 부산물로 <b class="accent4">내 역할 목록</b>이 남습니다.</p>
+          </div>
+        </div>
+        <div class="autoshow fade-up" style="margin-top:1rem;">
+          <div class="flow mini">
+            <div class="fstep"><span class="ic">💬</span><b>질문</b><small>자연어 그대로</small></div>
+            <span class="farr">▶</span>
+            <div class="fstep"><span class="ic">🧭</span><b>의미 임베딩</b><small>질문을 벡터로</small></div>
+            <span class="farr">▶</span>
+            <div class="fstep"><span class="ic">🔎</span><b>벡터 검색</b><small>가까운 메일 Top-K</small></div>
+            <span class="farr">▶</span>
+            <div class="fstep hl"><span class="ic">✅</span><b>근거 인용 답변</b><small>출처와 함께</small></div>
+          </div>
+          <span class="flow-cap">RAG = 의미로 찾은 <b class="accent2">진짜 메일</b>을 근거로 답을 생성 — 메일함이 클수록 유리합니다</span>
+        </div>
+      </div>
+      <aside class="notes">⏱ 3:15–4:45 · 이 덱에서 가장 밀도 높은 장. 카드 셋을 한 번씩 짚고, RAG를 모르는 청중을 위해 아래 흐름도를 "질문을 의미로 바꿔 가까운 메일을 찾고, 그 메일을 근거로 답한다"고 한 줄로 풀어준다. 축 2의 "모든 답장을 자동화하자는 게 아니다"는 반드시 언급.</aside>
+    </section>
+
+    <!-- ============= 6. 핵심 가치 — 사전 리뷰 · 4:45 ============= -->
+    <section class="visual-slide" style="--slide-image:url('../img/generated/agent-pre-review.webp')">
+      <div class="vfill visual-copy upper-safe">
+        <div class="chip">WORKTWIN WEB · PRE-REVIEW</div>
+        <h2 style="font-size:3.15rem;">실제 보고 전에,<br/><span class="grad">세 관점을 먼저 만난다</span></h2>
+        <p class="small autoshow fade-up" style="color:#D5DAE8 !important; margin-top:1rem;">
+          동료와 리더의 WorkTwin이 같은 문서를 각자의 판단 기준으로 검토하고,<br/>
+          작성자는 질문과 충돌을 미리 확인합니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 4:45–5:30 · 여기서 개인 도구에서 조직 협업으로 넘어간다. 사람을 대체하는 것이 아니라 사람과의 대화를 더 잘 준비하는 것임을 못 박는다.</aside>
+    </section>
+
+    <!-- ============= 7. 시나리오 — Before / After · 5:30 ============= -->
+    <section data-background-color="#0B0F1C">
+      <div class="vfill">
+        <div class="chip">SCENARIO · BEFORE / AFTER</div>
+        <h2>보고 전, <span class="grad">대화의 순서</span>가 바뀐다</h2>
+        <div class="meeting-chart">
+          <div class="meeting-lane before autoshow fade-left">
+            <div class="lane-head">
+              <b class="accent3">기존 보고 방식</b>
+              <span class="lane-score">REWORK ↑</span>
+            </div>
+            <div class="meeting-steps">
+              <div class="meeting-step"><i>📝</i><b>자료 작성</b><small>작성자 관점만 반영</small></div>
+              <div class="meeting-step"><i>🗣️</i><b>첫 질문</b><small>회의에서 누락 발견</small></div>
+              <div class="meeting-step"><i>↩️</i><b>다시 보고</b><small>수정과 설명 반복</small></div>
+            </div>
+          </div>
+          <div class="meeting-lane after autoshow fade-right">
+            <div class="lane-head">
+              <b class="accent2">WorkTwin 활용</b>
+              <span class="lane-score">DECISION ↑</span>
+            </div>
+            <div class="meeting-steps">
+              <div class="meeting-step"><i>🤝</i><b>관점 선택</b><small>리더 에이전트 지정</small></div>
+              <div class="meeting-step"><i>✦</i><b>사전 리뷰</b><small>예상 질문·충돌 확인</small></div>
+              <div class="meeting-step"><i>✅</i><b>실제 결정</b><small>핵심 의제에 집중</small></div>
+            </div>
+          </div>
+        </div>
+        <p class="meeting-chart-note autoshow fade-up">
+          반복 설명을 줄이고 <span class="gain">사람의 시간 → 토론과 최종 결정</span>
+        </p>
+      </div>
+      <aside class="notes">⏱ 5:30–6:30 · 왼쪽 레인의 "다시 보고"에서 청중이 공감한다. 오른쪽은 회의 자체가 줄어드는 게 아니라 회의의 성격이 바뀐다는 것.</aside>
+    </section>
+
+    <!-- ============= 8. 아키텍처 — 데스크톱 앱 + 웹 · 6:30 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">ARCHITECTURE · SYSTEM</div>
+        <h2>두 제품 면이 <span class="grad">승인 경계</span>로 만난다</h2>
+        <div class="sys-arch autoshow fade-up">
+          <div class="sys-col">
+            <div class="sys-head">
+              <b>🖥️ 데스크톱 앱</b>
+              <small>Tauri · 개인 PC</small>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">UI</span>
+              <div class="layer-items">
+                <span>🔄 동기화</span><span>📬 메일함</span><span>💬 챗봇</span><span>⚙️ 설정</span>
+              </div>
+            </div>
+            <div class="sys-layer core">
+              <span class="layer-tag">AGENT</span>
+              <div class="layer-items">
+                <span>🎭 개인 WorkTwin</span><span>🧩 역할별 Sub-agent</span><span>✍️ 답장 Agent Skill</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">분석</span>
+              <div class="layer-items">
+                <span>📊 분류 · 주제 정리</span><span>🧠 판단 패턴 추출</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">DATA</span>
+              <div class="layer-items">
+                <span>🗂️ 로컬 DB · 원본/메타</span><span>🔎 RAG 벡터 DB</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">SOURCE</span>
+              <div class="layer-items">
+                <span>📥 메일 계정 연동 · IMAP / Graph</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-gate sys-gate">
+            <span class="gate-icon">🔐</span>
+            <b>사용자 공유 승인</b>
+            <span class="gate-flow">▶ 승인 범위 전송</span>
+            <span class="gate-flow back">◀ 리뷰 결과 회수</span>
+            <small>원본 메일과 첨부는<br/>경계를 넘지 않음</small>
+          </div>
+
+          <div class="sys-col web">
+            <div class="sys-head">
+              <b>🌐 WorkTwin 웹</b>
+              <small>조직 협업 공간</small>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">UI</span>
+              <div class="layer-items">
+                <span>🤝 리뷰 워크스페이스</span><span>📋 쟁점 보드</span>
+              </div>
+            </div>
+            <div class="sys-layer core">
+              <span class="layer-tag">AGENT</span>
+              <div class="layer-items">
+                <span>👥 에이전트 레지스트리</span><span>✦ 다중 에이전트 챗봇</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">리뷰</span>
+              <div class="layer-items">
+                <span>🔀 관점 비교 · 수렴</span><span>❓ 예상 질문 · 반대 의견</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">DATA</span>
+              <div class="layer-items">
+                <span>📄 안건 문서</span><span>🎫 공유된 페르소나</span><span>🧾 접근 로그</span>
+              </div>
+            </div>
+            <div class="sys-layer">
+              <span class="layer-tag">ORG</span>
+              <div class="layer-items">
+                <span>🏢 조직 계정 · 권한</span><span>🔒 문서별 격리</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="small autoshow fade-up" style="text-align:center; margin-top:.7rem; color:#B8BFD0 !important;">
+          메일함을 서버로 복제하지 않습니다 — 넘어가는 것은 <b class="accent">에이전트와 승인된 지식 범위</b>뿐입니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 6:30–7:45 · 왼쪽은 개인 PC의 Tauri 앱, 오른쪽은 조직이 함께 쓰는 웹. 가운데 경계선을 손으로 짚으며 "여기를 넘는 건 원본이 아니라 승인된 에이전트"라고 말한다. 왼쪽은 아래에서 위로 읽으면 수집 → 분석 → 에이전트 → UI 순서.</aside>
+    </section>
+
+    <!-- ============= 9. 프라이버시 · 7:45 ============= -->
+    <section data-background-color="#0E1220">
+      <div class="vfill">
+        <div class="chip">PRIVACY</div>
+        <h2>그래서 <span class="grad">로컬 우선</span>이 기본값이다</h2>
+        <p class="autoshow fade-up" style="margin-top:.2rem;">
+          메일함은 계약 조건·인사 논의·미공개 의사결정이 뒤섞인 <em>가장 민감한 업무 데이터</em>입니다.
+        </p>
+        <div class="grid-2" style="margin-top:1rem; align-items:start;">
+          <div class="card good autoshow fade-left"><h3>✅ 원칙</h3><p>동기화·분석·색인은 사용자 기기에서. 저장물은 임의로 외부에 나가지 않습니다.</p></div>
+          <div class="card amber autoshow fade-right"><h3>🌐 웹 공유 원칙</h3><p>최소 범위·명시적 동의·접근 제어·철회 가능성을 보장해야 합니다.</p></div>
+        </div>
+      </div>
+      <aside class="notes">⏱ 7:45–8:30 · 프라이버시가 부가 기능이 아니라 데스크톱 앱을 고른 이유, 즉 아키텍처 결정의 출발점이었다는 순서로 말한다.</aside>
+    </section>
+
+    <!-- ============= 10. 로드맵 · 8:30 ============= -->
+    <section>
+      <div class="vfill center">
+        <div class="chip">ROADMAP</div>
+        <h2 style="font-size:2.8rem;">다섯 단계로 <span class="accent">점진적으로</span></h2>
+        <div class="flow" style="max-width:1120px; margin:1.3rem auto 0; text-align:left;">
+          <div class="fstep autoshow zoom-in"><span class="ic">1️⃣</span><b>읽고 검색</b><small>동기화 + RAG 챗봇</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in"><span class="ic">2️⃣</span><b>나를 분석</b><small>페르소나 추출</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in"><span class="ic">3️⃣</span><b>대신 답변</b><small>답장 스킬</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in"><span class="ic">4️⃣</span><b>역할 분화</b><small>서브에이전트</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in"><span class="ic">5️⃣</span><b>함께 검토</b><small>WorkTwin 웹</small></div>
+        </div>
+        <p class="autoshow fade-up" style="text-align:center; margin-top:1.5rem;">
+          개인의 업무 쌍둥이에서 조직의 <em>사전 협업 네트워크</em>로 확장합니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 8:30–9:10 · 1단계가 MVP이고, 5단계까지 다 만들어야 쓸모 있는 게 아니라는 점을 명확히 한다.</aside>
+    </section>
+
+    <!-- ============= 11. 정리 · 9:10 ============= -->
+    <section data-background-color="#0B0F1C">
+      <div class="vfill center">
+        <div class="chip">TAKEAWAY</div>
+        <h2 style="font-size:3rem;">정리하면 <span class="grad">세 가지</span></h2>
+        <div class="flow" style="max-width:1140px; margin:1.4rem auto 0; text-align:left;">
+          <div class="fstep autoshow zoom-in"><span class="ic">💎</span><b>메일함은 자산</b><small>이미 가진 업무 기록</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in"><span class="ic">🧠</span><b>페르소나 구조화</b><small>알고 · 답하고 · 맡는다</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in"><span class="ic">🤝</span><b>먼저 협업</b><small>웹에서 사전 리뷰</small></div>
+        </div>
+        <p class="quote autoshow fade-up" style="margin-top:1.6rem; text-align:left; max-width:1060px; margin-left:auto; margin-right:auto;">
+          사람과 만나기 전에 WorkTwin과 먼저 검토하면, <b class="accent2">사람의 시간은 중요한 결정에 쓸 수 있습니다.</b>
+        </p>
+      </div>
+      <aside class="notes">⏱ 9:10–9:40 · 3줄 요약. quote는 천천히 읽고 잠깐 정적을 둔다.</aside>
+    </section>
+
+    <!-- ============= 12. 클로징 · 9:40 ============= -->
+    <section class="visual-slide visual-right-copy" style="--slide-image:url('../img/generated/human-decision-meeting.webp')">
+      <div class="vfill visual-copy upper-safe">
+        <div class="chip">CLOSING</div>
+        <h2 style="font-size:3.2rem;">사람의 시간은 <span class="accent3">결정에</span></h2>
+        <p class="autoshow fade-up" style="margin-top:1.2rem; font-size:1.75rem;">
+          "이 보고서, 리더의 관점에서 미리 검토해봤나요?"
+        </p>
+        <p class="autoshow fade-up" style="margin-top:1.4rem; color:#D5DAE8 !important;">
+          <span class="grad" style="font-size:1.6rem;">WorkTwin</span> 과 먼저 대화하고,<br/>
+          실제 회의에서는 핵심 쟁점과 최종 결정에 집중합니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 9:40–10:00 · 첫 슬라이드의 훅과 대구를 이루며 순환 구조로 마무리한다.</aside>
+    </section>
+
+    <!-- ============= 13. Q&A ============= -->
+    <section>
+      <div class="vfill center">
+        <div class="chip">WRAP-UP</div>
+        <h2 style="font-size:3.1rem;">감사합니다 — Q&amp;A 🙋</h2>
+        <div class="autoshow fade-up" style="text-align:center; margin-top:1.4rem;">
+          <span class="pill">문서 <span class="mono">geniuskey.github.io/WorkTwin</span></span>
+          <span class="pill green" style="margin-left:.6rem;">전체 버전 슬라이드 <span class="mono">/WorkTwin/slides/</span></span>
+        </div>
+        <p class="tiny autoshow fade-up" style="text-align:center; color:#9BA6C0 !important; margin-top:1.6rem;">
+          아이디어 단계 프로젝트입니다 — 의견과 반박 모두 환영합니다.
+        </p>
+      </div>
+      <aside class="notes">⏱ 10:00~ · 축약하며 덜어낸 주제들(다중 에이전트 관점 수렴 매트릭스, 4탭 앱 구성, 신뢰 경계 상세, 열린 질문)은 전체 버전 슬라이드에 있으니 질문이 나오면 그쪽으로 넘어가 답한다.</aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="../vendor/reveal/reveal.js"></script>
+<script src="../vendor/reveal/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    hashOneBasedIndex: true,
+    controls: true,
+    controlsLayout: 'edges',
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    backgroundTransition: 'fade',
+    width: 1280,
+    height: 800,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+    plugins: [RevealNotes],
+  });
+</script>
+
+</body>
+</html>

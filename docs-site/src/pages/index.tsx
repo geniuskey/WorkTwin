@@ -847,6 +847,11 @@ export default function Home(): ReactNode {
             <Link className={styles.secondaryAction} to="pathname:///slides/">
               발표 슬라이드 보기
             </Link>
+            <Link
+              className={styles.secondaryAction}
+              to="pathname:///slides/10min.html">
+              10분 버전
+            </Link>
           </div>
         </section>
       </main>

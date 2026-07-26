@@ -34,6 +34,6 @@ WorkTwin은 두 개의 연결된 제품 면으로 구성됩니다.
 4. **핵심 기능** — [메일함 동기화·RAG 색인](./features/mailbox-sync-rag.md), [보낸 메일함 페르소나 분석](./features/sent-mail-persona-analysis.md), [자동 답장 스킬](./features/auto-reply-skill.md), [역할 추출과 서브에이전트](./features/role-extraction-subagents.md), [메일함 챗봇 검색](./features/chatbot-inbox-search.md), [웹 에이전트 협업과 사전 리뷰](./features/web-agent-collaboration.md)
 5. **[로컬 우선·프라이버시](./privacy-local-first.md)** — 민감한 이메일 데이터를 다루는 원칙
 6. **[로드맵](./roadmap.md)** — 지금 정해진 것과 아직 열려 있는 것
-7. **[발표 노트](./talk-notes.md)** — 위 내용을 발표 흐름으로 재구성한 버전 (바로 띄울 수 있는 [슬라이드](pathname:///slides/)도 함께 제공)
+7. **[발표 노트](./talk-notes.md)** — 위 내용을 발표 흐름으로 재구성한 버전 (바로 띄울 수 있는 [슬라이드](pathname:///slides/)와 [10분 축약 버전](pathname:///slides/10min.html)도 함께 제공)
 
 발표를 준비 중이라면 6번까지 훑어본 뒤 7번 발표 노트만 봐도 전체 맥락을 따라갈 수 있도록 구성했습니다.
