@@ -1,6 +1,6 @@
 # WorkTwin
 
-내 이메일함을 학습해 나를 대신해 메일 맥락을 검색·이해·응답하는 개인 전용 에이전트를 만드는 프로젝트입니다.
+내 이메일함에서 업무 페르소나와 처리 방식을 학습하는 데스크톱 앱과, 동료들의 WorkTwin 에이전트에게 보고서·의사결정 안건을 사전 리뷰받는 웹 서비스를 만드는 프로젝트입니다.
 
 - 문서 및 발표 자료: https://geniuskey.github.io/WorkTwin/
 - 발표 슬라이드: https://geniuskey.github.io/WorkTwin/slides/

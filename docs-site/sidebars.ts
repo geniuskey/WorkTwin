@@ -23,6 +23,7 @@ const sidebars: SidebarsConfig = {
         'features/auto-reply-skill',
         'features/role-extraction-subagents',
         'features/chatbot-inbox-search',
+        'features/web-agent-collaboration',
       ],
     },
     {

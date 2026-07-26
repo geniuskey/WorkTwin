@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'WorkTwin',
-  tagline: '내 메일함으로 만드는, 나보다 나를 잘 아는 업무 에이전트',
+  tagline: '나의 업무 페르소나를 만들고, 동료의 WorkTwin과 먼저 협업하세요',
   favicon: 'img/favicon.svg',
 
   future: {
@@ -47,7 +47,7 @@ const config: Config = {
         alternateName: '내 메일함으로 만드는 업무 에이전트',
         url: 'https://geniuskey.github.io/WorkTwin/',
         description:
-          '수년간 쌓인 이메일함을 학습해 나를 대신해 메일 맥락을 검색·이해·응답하는 개인 전용 에이전트 WorkTwin의 개념·아키텍처·로드맵 문서.',
+          '메일함에서 개인의 업무 페르소나를 만들고, 동료와 리더의 WorkTwin 에이전트에게 보고서와 의사결정 안건을 사전 리뷰받는 협업 시스템.',
         inLanguage: 'ko',
       }),
     },
@@ -93,10 +93,10 @@ const config: Config = {
   themeConfig: {
     image: 'img/og-image.png',
     metadata: [
-      {name: 'keywords', content: 'WorkTwin, 이메일 에이전트, 메일함 RAG, 벡터 DB, agent skill, sub-agent, 업무 자동화, AI 에이전트, 로컬 우선'},
+      {name: 'keywords', content: 'WorkTwin, 이메일 에이전트, 메일함 RAG, 페르소나, 다중 에이전트, 보고서 리뷰, 의사결정 시뮬레이션, 업무 자동화, 로컬 우선'},
       {property: 'og:image:width', content: '1200'},
       {property: 'og:image:height', content: '630'},
-      {property: 'og:image:alt', content: 'WorkTwin — 내 메일함으로 만드는, 나보다 나를 잘 아는 에이전트'},
+      {property: 'og:image:alt', content: 'WorkTwin — 업무 페르소나가 만나는 사전 협업 공간'},
     ],
     colorMode: {
       respectPrefersColorScheme: true,

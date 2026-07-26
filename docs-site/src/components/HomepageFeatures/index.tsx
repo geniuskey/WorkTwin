@@ -72,11 +72,29 @@ const FeatureList: FeatureItem[] = [
       </>
     ),
   },
+  {
+    title: '함께 검토하는 것 — WorkTwin 웹',
+    icon: (
+      <svg viewBox="0 0 48 48" className={styles.featureSvg} role="img" aria-label="다중 에이전트 사전 리뷰">
+        {gradient('f4')}
+        <circle cx="13" cy="15" r="5" fill="none" stroke="url(#f4)" strokeWidth="2.5" />
+        <circle cx="35" cy="15" r="5" fill="none" stroke="url(#f4)" strokeWidth="2.5" />
+        <path d="M5 31c1-6 4-9 8-9s7 3 8 9M27 31c1-6 4-9 8-9s7 3 8 9" fill="none" stroke="url(#f4)" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M12 38h24M18 34l-6 4 6 4M30 34l6 4-6 4" fill="none" stroke="url(#f4)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+    description: (
+      <>
+        동료와 리더의 에이전트를 선택해 보고서와 의사결정 안건을 실제 회의
+        전에 검토하고, 예상 질문과 관점 충돌을 미리 확인합니다.
+      </>
+    ),
+  },
 ];
 
 function Feature({title, icon, description}: FeatureItem) {
   return (
-    <div className={clsx('col col--4')}>
+    <div className={clsx('col col--3')}>
       <div className="text--center">{icon}</div>
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>

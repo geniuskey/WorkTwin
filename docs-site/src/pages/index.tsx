@@ -36,8 +36,8 @@ function HomepageHeader() {
 export default function Home(): ReactNode {
   return (
     <Layout
-      title="내 메일함으로 만드는 업무 에이전트"
-      description="수년간 쌓인 이메일함을 학습해 나를 대신해 검색·응답하는 개인 전용 에이전트 WorkTwin. RAG 메일 검색, 답장 스킬, 역할별 서브에이전트까지 개념과 아키텍처를 정리했습니다.">
+      title="업무 에이전트가 만나는 사전 협업 공간"
+      description="메일함에서 나의 업무 페르소나를 만들고, 동료와 리더의 WorkTwin 에이전트에게 보고서와 의사결정 안건을 사전 리뷰받는 협업 시스템입니다.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />
