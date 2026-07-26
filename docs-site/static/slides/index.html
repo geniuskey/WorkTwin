@@ -571,45 +571,17 @@
       <aside class="notes">프라이버시는 부가 기능이 아니라 아키텍처 결정의 출발점이었다는 점을 강조. 데스크톱 앱을 고른 이유와 연결.</aside>
     </section>
 
-    <!-- ============= 18. 로드맵 ============= -->
-    <section>
-      <div class="vfill center">
-        <div class="chip">ROADMAP</div>
-        <h2 style="font-size:2.8rem;">다섯 단계로 <span class="accent">점진적으로</span></h2>
-        <div class="flow" style="max-width:1120px; margin:1.3rem auto 0; text-align:left;">
-          <div class="fstep autoshow zoom-in"><span class="ic">1️⃣</span><b>읽고 검색</b><small>동기화 + RAG 챗봇</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in"><span class="ic">2️⃣</span><b>나를 분석</b><small>페르소나 추출</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in"><span class="ic">3️⃣</span><b>대신 답변</b><small>답장 스킬</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in"><span class="ic">4️⃣</span><b>역할 분화</b><small>서브에이전트</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in"><span class="ic">5️⃣</span><b>함께 검토</b><small>WorkTwin 웹</small></div>
-        </div>
-        <p class="autoshow fade-up" style="text-align:center; margin-top:1.5rem;">
-          개인의 업무 쌍둥이에서 조직의 <em>사전 협업 네트워크</em>로 확장합니다.
-        </p>
-      </div>
-      <aside class="notes">1단계가 MVP라는 점을 명확히. 4단계까지 다 만들어야 쓸모 있는 게 아니라는 메시지.</aside>
+    <!-- ============= 18. 구현 범위와 고도화 과제 ============= -->
+    <section class="infographic-slide" data-background-color="#06080F">
+      <img
+        class="full-infographic"
+        src="../img/generated/implementation-scope-infographic.png"
+        alt="다섯 가지 핵심 기능의 구현 완료 상태와 신뢰·품질·성능·프라이버시·운영 정책 고도화 과제"
+      />
+      <aside class="notes">다섯 가지 핵심 기능은 모두 구현됐다. 이제 새로운 기능의 유무가 아니라 자동화 신뢰, 역할과 의견 통합 품질, 대규모 성능, 최소 공유와 삭제 보장, 운영 정책의 완성도를 높이는 단계라는 점을 강조한다.</aside>
     </section>
 
-    <!-- ============= 19. 열린 질문 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">OPEN QUESTIONS</div>
-        <h2>아직 <span class="accent3">답이 없는</span> 것들</h2>
-        <div class="grid-2" style="margin-top:.6rem; align-items:start;">
-          <div class="card autoshow fade-left"><h3>🎚️ "어렵지 않은 일"의 기준</h3><p>반복 빈도·판단 분기·리스크를 어떻게 정량화할 것인가.</p></div>
-          <div class="card autoshow fade-right"><h3>🧩 역할 간 경계</h3><p>실제 역할은 깔끔히 나뉘지 않고 겹칩니다.</p></div>
-          <div class="card autoshow fade-left" style="margin-top:1.1rem;"><h3>🔐 웹 전송 단위</h3><p>리뷰 품질과 최소 정보 공개를 어떻게 함께 만족할 것인가.</p></div>
-          <div class="card autoshow fade-right" style="margin-top:1.1rem;"><h3>✅ 승인 경계</h3><p>가상 승인과 실제 리더의 공식 승인을 어떻게 구분할 것인가.</p></div>
-        </div>
-      </div>
-      <aside class="notes">열린 질문을 숨기지 않고 그대로 보여주는 것이 오히려 신뢰를 준다. 여기서 청중 의견을 받아도 좋다.</aside>
-    </section>
-
-    <!-- ============= 20. 정리 ============= -->
+    <!-- ============= 19. 정리 ============= -->
     <section data-background-color="#0B0F1C">
       <div class="vfill center">
         <div class="chip">TAKEAWAY</div>
@@ -628,7 +600,7 @@
       <aside class="notes">3줄 요약. quote는 천천히 읽어주고 잠깐 정적을 둔다.</aside>
     </section>
 
-    <!-- ============= 21. 클로징 ============= -->
+    <!-- ============= 20. 클로징 ============= -->
     <section class="visual-slide visual-right-copy" style="--slide-image:url('../img/generated/human-decision-meeting.webp')">
       <div class="vfill visual-copy upper-safe">
         <div class="chip">CLOSING</div>
@@ -644,7 +616,7 @@
       <aside class="notes">첫 슬라이드의 훅과 대구를 이루며 순환 구조로 마무리한다.</aside>
     </section>
 
-    <!-- ============= 22. Q&A ============= -->
+    <!-- ============= 21. Q&A ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">WRAP-UP</div>
@@ -654,10 +626,10 @@
           <span class="pill green" style="margin-left:.6rem;">GitHub <span class="mono">github.com/geniuskey/WorkTwin</span></span>
         </div>
         <p class="tiny autoshow fade-up" style="text-align:center; color:#9BA6C0 !important; margin-top:1.6rem;">
-          아이디어 단계 프로젝트입니다 — 의견과 반박 모두 환영합니다.
+          핵심 기능 구현을 완료했습니다 — 실제 적용과 고도화를 위한 의견을 환영합니다.
         </p>
       </div>
-      <aside class="notes">마무리. 열린 질문 슬라이드로 되돌아가 토론을 이어가도 좋다.</aside>
+      <aside class="notes">마무리. 구현 범위와 고도화 과제 슬라이드로 되돌아가 실제 적용 조건을 토론해도 좋다.</aside>
     </section>
 
   </div>

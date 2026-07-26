@@ -5,6 +5,8 @@ description: 메일함 탭과 챗봇 탭이 RAG 벡터 DB를 활용해 수 기�
 
 # 메일함 챗봇 검색
 
+![메일함 탭과 챗봇 탭, 근거 기반 RAG 답변 과정과 네 가지 대표 질문 유형](/img/generated/chatbot-inbox-search-infographic.png)
+
 **메일함(Inbox) 탭**과 **챗봇(Chatbot) 탭**은 [동기화 탭에서 만든 로컬 DB·RAG 벡터 DB](./mailbox-sync-rag.md)를 사용자가 실제로 소비하는 접점입니다.
 
 ## 메일함 탭: 구조화된 탐색

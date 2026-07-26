@@ -135,6 +135,19 @@ body::after {
 .visual-slide > .vfill { position: relative; z-index: 2; }
 .visual-copy { width: 50%; }
 .visual-right-copy .visual-copy { margin-left: auto; }
+.reveal section.infographic-slide { padding: 0; }
+.reveal section.infographic-slide .full-infographic {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: #06080F;
+}
 @keyframes visualDrift {
   100% { transform: scale(1.035) translate3d(-.35%, -.25%, 0); }
 }

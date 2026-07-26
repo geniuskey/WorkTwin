@@ -5,6 +5,8 @@ description: 메일함이라는 활용되지 못한 지식 자산과, 지금 겪
 
 # 배경과 문제의식
 
+![메일함에 잠든 업무 기록의 문제와 WorkTwin을 통한 활성 업무 자산으로의 전환](/img/generated/background-motivation-infographic.png)
+
 ## 메일함은 이미 "나의 업무 기록"이다
 
 수년간 쌓인 이메일함을 생각해보면, 그 안에는 이런 것들이 전부 들어있습니다.

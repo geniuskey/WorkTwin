@@ -5,6 +5,8 @@ description: 동기화 탭이 받은 메일함을 로컬 DB와 RAG 벡터 DB로 
 
 # 메일함 동기화 · RAG 색인
 
+![키워드 검색의 한계와 RAG 의미 검색, 메일 수집·분류·임베딩·색인 및 로컬 데이터베이스 역할 분리](/img/generated/mailbox-sync-rag-infographic.png)
+
 **동기화(Sync) 탭**은 WorkTwin의 모든 기능이 시작되는 지점입니다. 메일 계정을 연결하면, 받은 메일함(그리고 필요 시 보낸 메일함)을 로컬 DB로 가져와 분류·정리한 뒤 RAG 벡터 DB에 색인합니다.
 
 ## 왜 그냥 검색이 아니라 RAG인가
