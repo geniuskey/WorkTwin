@@ -92,6 +92,9 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/og-image.png',
+    mermaid: {
+      theme: {light: 'neutral', dark: 'dark'},
+    },
     metadata: [
       {name: 'keywords', content: 'WorkTwin, 이메일 에이전트, 메일함 RAG, 페르소나, 다중 에이전트, 보고서 리뷰, 의사결정 시뮬레이션, 업무 자동화, 로컬 우선'},
       {property: 'og:image:width', content: '1200'},
@@ -103,11 +106,18 @@ const config: Config = {
     },
     navbar: {
       title: 'WorkTwin',
+      hideOnScroll: true,
+      style: 'dark',
       logo: {
         alt: 'WorkTwin Logo',
         src: 'img/logo.svg',
       },
       items: [
+        {
+          to: '/docs/features/web-agent-collaboration',
+          position: 'left',
+          label: '사전 리뷰',
+        },
         {
           type: 'docSidebar',
           sidebarId: 'docsSidebar',
