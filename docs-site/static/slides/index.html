@@ -344,6 +344,133 @@
     .mini-legend .lic { font-size: 1.35rem; flex: 0 0 auto; line-height: 1.2; }
     .mini-legend b { font-size: 1.05rem; display: block; }
     .mini-legend small { font-size: .88rem; color: var(--fg-soft) !important; line-height: 1.3; }
+
+    /* ===== Before / WorkTwin / After 비교 차트 ===== */
+    .meeting-chart {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+      margin-top: .8rem;
+    }
+    .meeting-lane {
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 18px;
+      background: rgba(12,16,30,.72); padding: 1.1rem 1.2rem;
+    }
+    .meeting-lane.before { border-color: rgba(255,122,149,.42); }
+    .meeting-lane.after { border-color: rgba(43,234,208,.5); }
+    .meeting-lane .lane-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: .9rem;
+    }
+    .meeting-lane .lane-head b { font-size: 1.1rem; }
+    .meeting-lane .lane-score {
+      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800;
+      padding: .25rem .65rem; border-radius: 999px; background: rgba(255,255,255,.07);
+    }
+    .meeting-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+    .meeting-step {
+      min-height: 6.2rem; display: flex; flex-direction: column; justify-content: center; gap: .3rem;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: .65rem;
+      background: rgba(255,255,255,.035); text-align: center;
+    }
+    .meeting-step i { font-style: normal; font-size: 1.25rem; }
+    .meeting-step b { font-size: .9rem; }
+    .meeting-step small { font-size: .73rem; color: var(--fg-soft) !important; line-height: 1.3; }
+    .meeting-lane.before .meeting-step:last-child { border-color: rgba(255,122,149,.42); }
+    .meeting-lane.after .meeting-step:nth-child(2) { border-color: rgba(43,234,208,.52); background: rgba(43,234,208,.08); }
+    .meeting-chart-note {
+      display: flex; justify-content: center; align-items: center; gap: .75rem;
+      margin-top: .8rem; color: #D7DCE8 !important; font-size: 1.03rem !important;
+    }
+    .meeting-chart-note .gain {
+      font-family: 'JetBrains Mono', monospace; font-weight: 900; color: #5BFFE0 !important;
+    }
+
+    /* ===== 다중 에이전트 관점 수렴 차트 ===== */
+    .review-convergence {
+      display: grid; grid-template-columns: 1.25fr .75fr; gap: 1rem; margin-top: .7rem;
+    }
+    .review-matrix, .review-summary {
+      border: 1px solid rgba(155,130,255,.38); border-radius: 16px;
+      background: rgba(12,16,30,.75); padding: 1rem 1.15rem;
+    }
+    .review-matrix .matrix-head, .review-matrix .matrix-line {
+      display: grid; grid-template-columns: 1fr repeat(3, 5rem); align-items: center;
+      min-height: 2.65rem;
+    }
+    .review-matrix .matrix-head {
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; font-size: .77rem;
+    }
+    .review-matrix .matrix-line { border-bottom: 1px solid rgba(255,255,255,.07); }
+    .review-matrix .matrix-line:last-child { border-bottom: 0; }
+    .review-matrix .matrix-line > span:first-child { font-size: .93rem; font-weight: 700; }
+    .review-matrix :is(.matrix-head, .matrix-line) > span:not(:first-child) { text-align: center; }
+    .signal {
+      display: inline-block; width: .72rem; height: .72rem; border-radius: 50%;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    }
+    .signal.on { background: var(--accent); border-color: transparent; box-shadow: 0 0 14px rgba(155,130,255,.65); }
+    .signal.warn { background: var(--accent-4); border-color: transparent; box-shadow: 0 0 14px rgba(255,212,107,.55); }
+    .signal.open { background: var(--accent-2); border-color: transparent; box-shadow: 0 0 14px rgba(43,234,208,.55); }
+    .chart-legend {
+      display: flex; justify-content: center; align-items: center; gap: 1.4rem;
+      margin-top: .8rem; color: #9BA6C0 !important;
+    }
+    .chart-legend span { display: inline-flex; align-items: center; gap: .4rem; font-size: .78rem; color: #9BA6C0 !important; }
+    .chart-legend .signal { width: .58rem; height: .58rem; }
+    .review-summary { display: flex; flex-direction: column; justify-content: center; gap: .7rem; }
+    .summary-metric {
+      display: grid; grid-template-columns: 3.2rem 1fr; gap: .7rem; align-items: center;
+      padding: .65rem .8rem; border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+      background: rgba(255,255,255,.03);
+    }
+    .summary-metric strong {
+      font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; color: #CBBDFF !important;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-metric:nth-child(2) strong { color: #FFE08A !important; }
+    .summary-metric:nth-child(3) strong { color: #5BFFE0 !important; }
+    .summary-metric span { font-size: .87rem; color: var(--fg-soft) !important; }
+    .summary-verdict {
+      margin-top: .15rem; padding: .75rem; border-left: 3px solid var(--accent-2);
+      border-radius: 0 10px 10px 0; background: rgba(43,234,208,.08);
+      font-size: .86rem; line-height: 1.45;
+    }
+
+    /* ===== 로컬 → 승인 경계 → 웹 협업 아키텍처 차트 ===== */
+    .trust-arch {
+      display: grid; grid-template-columns: 1fr 6rem 1fr 6rem .72fr;
+      gap: .6rem; align-items: stretch; margin-top: .7rem;
+    }
+    .arch-zone {
+      display: flex; flex-direction: column; gap: .55rem;
+      border: 1px solid rgba(155,130,255,.38); border-radius: 16px;
+      background: rgba(12,16,30,.72); padding: .9rem;
+    }
+    .arch-zone.local { border-color: rgba(155,130,255,.5); }
+    .arch-zone.web { border-color: rgba(43,234,208,.45); }
+    .arch-zone.human { border-color: rgba(255,212,107,.42); justify-content: center; }
+    .arch-zone .zone-label {
+      font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 800;
+      color: #9BA6C0 !important; letter-spacing: .05em;
+    }
+    .arch-node {
+      border: 1px solid rgba(255,255,255,.12); border-radius: 11px;
+      background: rgba(255,255,255,.04); padding: .58rem .68rem;
+    }
+    .arch-node b { display: block; font-size: .9rem; margin-bottom: .15rem; }
+    .arch-node small { display: block; font-size: .72rem; color: var(--fg-soft) !important; line-height: 1.35; }
+    .arch-gate {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .45rem;
+      text-align: center;
+    }
+    .arch-gate .gate-line { width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .arch-gate .gate-icon {
+      display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+      border: 1px solid rgba(43,234,208,.55); border-radius: 50%;
+      background: #0D3D38; font-size: 1rem;
+    }
+    .arch-gate b { font-size: .72rem; color: #C5FFF5 !important; }
+    .arch-gate small { font-size: .64rem; color: #9BA6C0 !important; line-height: 1.25; }
   </style>
 </head>
 <body>
@@ -588,22 +715,79 @@
     <!-- ============= 11. 시나리오 ============= -->
     <section data-background-color="#0B0F1C">
       <div class="vfill">
-        <div class="chip">SCENARIO · 가상</div>
-        <h2>완성됐다면, <span class="grad">이런 하루</span></h2>
-        <div class="pipe autoshow fade-up" style="margin-top:.8rem;">
-          <div class="prow"><span class="pn">1</span><b>아침 · 회상</b><small>"B사 계약 조건 변경, 예전에 어떻게 답했지?" → 2년 전 사례를 근거와 함께</small></div>
-          <div class="prow"><span class="pn">2</span><b>오전 · 답장</b><small>정형 일정 조율 메일 5통 → 초안이 이미 준비되어 있고, 확인 후 일괄 발송</small></div>
-          <div class="prow"><span class="pn">3</span><b>오후 · 점검</b><small>설정 탭에 정리된 내 역할 목록이 각각 서브에이전트로 나열</small></div>
-          <div class="prow"><span class="pn">4</span><b>보고 전 · 사전 리뷰</b><small>팀 리더와 본부장 WorkTwin의 예상 질문을 받고 기획안을 보완</small></div>
+        <div class="chip">SCENARIO · BEFORE / AFTER</div>
+        <h2>보고 전, <span class="grad">대화의 순서</span>가 바뀐다</h2>
+        <div class="meeting-chart">
+          <div class="meeting-lane before autoshow fade-left">
+            <div class="lane-head">
+              <b class="accent3">기존 보고 방식</b>
+              <span class="lane-score">REWORK ↑</span>
+            </div>
+            <div class="meeting-steps">
+              <div class="meeting-step"><i>📝</i><b>자료 작성</b><small>작성자 관점만 반영</small></div>
+              <div class="meeting-step"><i>🗣️</i><b>첫 질문</b><small>회의에서 누락 발견</small></div>
+              <div class="meeting-step"><i>↩️</i><b>다시 보고</b><small>수정과 설명 반복</small></div>
+            </div>
+          </div>
+          <div class="meeting-lane after autoshow fade-right">
+            <div class="lane-head">
+              <b class="accent2">WorkTwin 활용</b>
+              <span class="lane-score">DECISION ↑</span>
+            </div>
+            <div class="meeting-steps">
+              <div class="meeting-step"><i>🤝</i><b>관점 선택</b><small>리더 에이전트 지정</small></div>
+              <div class="meeting-step"><i>✦</i><b>사전 리뷰</b><small>예상 질문·충돌 확인</small></div>
+              <div class="meeting-step"><i>✅</i><b>실제 결정</b><small>핵심 의제에 집중</small></div>
+            </div>
+          </div>
         </div>
-        <p class="small autoshow fade-up" style="margin-top:1.3rem;">
-          <span class="pill pink">주의</span> 아직 구현 전 단계이며, 개념 전달을 위한 <em>가상 시나리오</em>입니다.
+        <p class="meeting-chart-note autoshow fade-up">
+          반복 설명을 줄이고 <span class="gain">사람의 시간 → 토론과 최종 결정</span>
         </p>
       </div>
-      <aside class="notes">반드시 "이건 가상 시나리오"라고 명시하고 넘어간다. 과장했다는 인상을 주면 신뢰를 잃는다.</aside>
+      <aside class="notes">기존에는 회의에서 질문과 누락을 처음 발견하지만, WorkTwin을 쓰면 회의 전에 관점을 반영하고 실제 회의는 결정에 집중한다.</aside>
     </section>
 
-    <!-- ============= 12. 아키텍처 — 4탭 ============= -->
+    <!-- ============= 12. 다중 에이전트 리뷰 차트 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">MULTI-AGENT REVIEW</div>
+        <h2>여러 의견이 <span class="grad">하나의 회의 의제</span>로 모인다</h2>
+        <div class="review-convergence">
+          <div class="review-matrix autoshow fade-left">
+            <div class="matrix-head">
+              <span>검토 쟁점</span><span>팀장</span><span>본부장</span><span>재무</span>
+            </div>
+            <div class="matrix-line">
+              <span>단계별 출시 계획</span><span><i class="signal on"></i></span><span><i class="signal on"></i></span><span><i class="signal"></i></span>
+            </div>
+            <div class="matrix-line">
+              <span>투자 회수 기준</span><span><i class="signal"></i></span><span><i class="signal on"></i></span><span><i class="signal on"></i></span>
+            </div>
+            <div class="matrix-line">
+              <span>고객 공지 시점</span><span><i class="signal warn"></i></span><span><i class="signal warn"></i></span><span><i class="signal"></i></span>
+            </div>
+            <div class="matrix-line">
+              <span>6개월 중단 조건</span><span><i class="signal open"></i></span><span><i class="signal"></i></span><span><i class="signal open"></i></span>
+            </div>
+          </div>
+          <div class="review-summary autoshow fade-right">
+            <div class="summary-metric"><strong>3</strong><span>공통 쟁점</span></div>
+            <div class="summary-metric"><strong>2</strong><span>관점 충돌</span></div>
+            <div class="summary-metric"><strong>1</strong><span>미해결 질문</span></div>
+            <div class="summary-verdict">단계별 출시안과 손실 상한을 추가한 뒤, 전략 목표와의 연결을 첫 페이지에 명시</div>
+          </div>
+        </div>
+        <div class="chart-legend autoshow fade-up">
+          <span><i class="signal on"></i> 공통 지적</span>
+          <span><i class="signal warn"></i> 관점 충돌</span>
+          <span><i class="signal open"></i> 실제 리더 확인 필요</span>
+        </div>
+      </div>
+      <aside class="notes">단순 다수결이 아니라 누가 어떤 쟁점을 보고 있는지 비교한다. 공통 쟁점, 충돌, 미해결 질문이 실제 회의의 의제가 된다.</aside>
+    </section>
+
+    <!-- ============= 13. 아키텍처 — 4탭 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">ARCHITECTURE</div>
@@ -640,25 +824,50 @@
       <aside class="notes">원본 메일 처리는 로컬, 조직 협업은 선택적 웹 공유라는 경계를 강조한다.</aside>
     </section>
 
-    <!-- ============= 13. 아키텍처 — 파이프라인 ============= -->
+    <!-- ============= 14. 아키텍처 — 신뢰 경계 ============= -->
     <section>
       <div class="vfill">
-        <div class="chip">ARCHITECTURE</div>
-        <h2>로컬 수집 → 에이전트 생성 → <span class="accent2">웹 협업</span></h2>
-        <div class="pipe autoshow fade-up" style="margin-top:.7rem;">
-          <div class="prow"><span class="pn">1</span><b>수집</b><small>메일 원문과 메타데이터를 로컬 DB에 저장 — source of truth</small></div>
-          <div class="prow"><span class="pn">2</span><b>분석</b><small>RAG 색인과 보낸 메일의 판단 패턴으로 개인·역할별 WorkTwin 생성</small></div>
-          <div class="prow"><span class="pn">3</span><b>공유 승인</b><small>사용자가 선택한 에이전트와 허용된 지식 범위만 웹에 등록</small></div>
-          <div class="prow"><span class="pn">4</span><b>사전 리뷰</b><small>동료·리더 에이전트를 선택해 보고서와 의사결정 안건을 검토</small></div>
+        <div class="chip">ARCHITECTURE · TRUST BOUNDARY</div>
+        <h2>원본은 로컬에, <span class="accent2">승인된 관점만 웹으로</span></h2>
+        <div class="trust-arch autoshow fade-up">
+          <div class="arch-zone local">
+            <span class="zone-label">PERSONAL PC · LOCAL</span>
+            <div class="arch-node"><b>📥 메일 원문</b><small>받은·보낸 메일과 첨부</small></div>
+            <div class="arch-node"><b>🧠 로컬 분석</b><small>RAG · 판단 패턴 · 역할 추출</small></div>
+            <div class="arch-node"><b>🎭 개인 WorkTwin</b><small>역할별 에이전트와 근거</small></div>
+          </div>
+          <div class="arch-gate">
+            <span class="gate-icon">🔐</span>
+            <b>공유 승인</b>
+            <span class="gate-line"></span>
+            <small>역할 · 지식 범위<br/>접근 권한 · 철회</small>
+          </div>
+          <div class="arch-zone web">
+            <span class="zone-label">WORKTWIN WEB · ORG</span>
+            <div class="arch-node"><b>👥 에이전트 선택</b><small>팀장 · 본부장 · 재무</small></div>
+            <div class="arch-node"><b>💬 다중 리뷰</b><small>질문 · 우려 · 충돌 탐색</small></div>
+            <div class="arch-node"><b>✦ 쟁점 통합</b><small>회의 의제와 보완 조건</small></div>
+          </div>
+          <div class="arch-gate">
+            <span class="gate-icon">→</span>
+            <b>회의 준비</b>
+            <span class="gate-line"></span>
+            <small>가상 승인 ≠<br/>공식 승인</small>
+          </div>
+          <div class="arch-zone human">
+            <span class="zone-label">HUMANS</span>
+            <div class="arch-node"><b>🗣️ 실제 리뷰</b><small>핵심 쟁점 토론</small></div>
+            <div class="arch-node"><b>✅ 최종 결정</b><small>공식 승인과 책임</small></div>
+          </div>
         </div>
-        <p class="small autoshow fade-up" style="margin-top:1.1rem; color:#B8BFD0 !important;">
-          에이전트의 결과는 <b class="accent2">공식 승인</b>이 아니라 실제 회의를 준비하는 사전 시뮬레이션입니다.
+        <p class="small autoshow fade-up" style="text-align:center; margin-top:.85rem; color:#B8BFD0 !important;">
+          데이터 주권과 협업 가치를 <b class="accent">승인 경계</b>로 분리합니다.
         </p>
       </div>
-      <aside class="notes">역할 분리(로컬 DB = 원본, 벡터 DB = 인덱스)가 왜 중요한지 한 문장으로 설명하고 넘어간다.</aside>
+      <aside class="notes">원본 메일은 개인 PC에 남고 사용자가 승인한 페르소나와 지식 범위만 웹으로 이동한다. 에이전트의 결과는 공식 결재가 아니라 회의 준비다.</aside>
     </section>
 
-    <!-- ============= 14. 프라이버시 ============= -->
+    <!-- ============= 15. 프라이버시 ============= -->
     <section data-background-color="#0E1220">
       <div class="vfill">
         <div class="chip">PRIVACY</div>
@@ -674,7 +883,7 @@
       <aside class="notes">프라이버시는 부가 기능이 아니라 아키텍처 결정의 출발점이었다는 점을 강조. 데스크톱 앱을 고른 이유와 연결.</aside>
     </section>
 
-    <!-- ============= 15. 로드맵 ============= -->
+    <!-- ============= 16. 로드맵 ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">ROADMAP</div>
@@ -697,7 +906,7 @@
       <aside class="notes">1단계가 MVP라는 점을 명확히. 4단계까지 다 만들어야 쓸모 있는 게 아니라는 메시지.</aside>
     </section>
 
-    <!-- ============= 16. 열린 질문 ============= -->
+    <!-- ============= 17. 열린 질문 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">OPEN QUESTIONS</div>
@@ -712,7 +921,7 @@
       <aside class="notes">열린 질문을 숨기지 않고 그대로 보여주는 것이 오히려 신뢰를 준다. 여기서 청중 의견을 받아도 좋다.</aside>
     </section>
 
-    <!-- ============= 17. 정리 ============= -->
+    <!-- ============= 18. 정리 ============= -->
     <section data-background-color="#0B0F1C">
       <div class="vfill center">
         <div class="chip">TAKEAWAY</div>
@@ -731,7 +940,7 @@
       <aside class="notes">3줄 요약. quote는 천천히 읽어주고 잠깐 정적을 둔다.</aside>
     </section>
 
-    <!-- ============= 18. 클로징 ============= -->
+    <!-- ============= 19. 클로징 ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">CLOSING</div>
@@ -747,7 +956,7 @@
       <aside class="notes">첫 슬라이드의 훅과 대구를 이루며 순환 구조로 마무리한다.</aside>
     </section>
 
-    <!-- ============= 19. Q&A ============= -->
+    <!-- ============= 20. Q&A ============= -->
     <section>
       <div class="vfill center">
         <div class="chip">WRAP-UP</div>

@@ -33,6 +33,9 @@ WorkTwin은 역할이 다른 두 제품 면으로 구성됩니다.
 
 ```mermaid
 flowchart TB
+    accTitle: WorkTwin 데스크톱 앱과 웹 협업의 전체 데이터 흐름
+    accDescr: 개인 PC에서 메일을 수집하고 페르소나를 만든 뒤 사용자가 승인한 범위만 WorkTwin 웹으로 공유하여 동료와 리더 에이전트에게 사전 리뷰받는 흐름입니다.
+
     subgraph Desktop["개인 PC · WorkTwin 데스크톱 앱"]
         A[메일 계정 연동] --> B[받은/보낸 메일 수집]
         B --> C[로컬 DB 저장]

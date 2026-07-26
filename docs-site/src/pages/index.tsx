@@ -1,5 +1,5 @@
-import type {ReactNode} from 'react';
-import {useState} from 'react';
+import type {KeyboardEvent as ReactKeyboardEvent, ReactNode} from 'react';
+import {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
@@ -7,6 +7,7 @@ import Heading from '@theme/Heading';
 import styles from './index.module.css';
 
 type AgentId = 'teamLead' | 'director' | 'finance';
+type ScenarioId = 'investment' | 'launch' | 'reorg';
 
 type Agent = {
   id: AgentId;
@@ -15,6 +16,35 @@ type Agent = {
   initials: string;
   color: string;
   status: string;
+};
+
+type AgentFeedback = {
+  headline: string;
+  detail: string;
+  question: string;
+  confidence: string;
+};
+
+type Scenario = {
+  id: ScenarioId;
+  label: string;
+  shortLabel: string;
+  icon: string;
+  projectTitle: string;
+  fileName: string;
+  fileMeta: string;
+  synthesis: string;
+  metrics: {
+    common: number;
+    conflicts: number;
+    unresolved: number;
+  };
+  issues: Array<{
+    label: string;
+    reviewers: AgentId[];
+    type: 'common' | 'conflict' | 'open';
+  }>;
+  feedback: Record<AgentId, AgentFeedback>;
 };
 
 const agents: Agent[] = [
@@ -44,30 +74,126 @@ const agents: Agent[] = [
   },
 ];
 
-const feedback: Record<
-  AgentId,
-  {headline: string; detail: string; question: string; confidence: string}
-> = {
-  teamLead: {
-    headline: '출시 일정의 버퍼가 부족합니다.',
-    detail:
-      '과거 유사 프로젝트에서는 외부 연동 검증에 평균 3주가 더 필요했습니다. 2단계 출시안을 함께 제시하는 편이 설득력이 높습니다.',
-    question: '핵심 기능만 1차 출시할 경우 고객 가치가 유지되나요?',
-    confidence: '근거 8건 · 높은 확신',
+const scenarios: Record<ScenarioId, Scenario> = {
+  investment: {
+    id: 'investment',
+    label: '신규 프로젝트 투자안',
+    shortLabel: '투자안',
+    icon: 'N',
+    projectTitle: 'Project Nova · 투자 의사결정',
+    fileName: 'Project_Nova_투자안_v4.pdf',
+    fileMeta: '18페이지 · 의사결정 3건',
+    synthesis:
+      '단계별 출시 계획과 손실 상한을 추가한 뒤, 전략 목표와의 연결을 첫 페이지에서 명확히 설명하세요.',
+    metrics: {common: 3, conflicts: 2, unresolved: 1},
+    issues: [
+      {label: '단계별 출시 계획', reviewers: ['teamLead', 'director'], type: 'common'},
+      {label: '투자 회수 기준', reviewers: ['director', 'finance'], type: 'common'},
+      {label: '6개월 중단 조건', reviewers: ['teamLead', 'finance'], type: 'open'},
+    ],
+    feedback: {
+      teamLead: {
+        headline: '출시 일정의 버퍼가 부족합니다.',
+        detail:
+          '과거 유사 프로젝트에서는 외부 연동 검증에 평균 3주가 더 필요했습니다. 2단계 출시안을 함께 제시하는 편이 설득력이 높습니다.',
+        question: '핵심 기능만 1차 출시할 경우 고객 가치가 유지되나요?',
+        confidence: '근거 8건 · 높은 확신',
+      },
+      director: {
+        headline: '전사 전략과 연결되는 한 문장이 필요합니다.',
+        detail:
+          '비용 절감보다 의사결정 리드타임 단축을 핵심 효과로 제시해왔습니다. 이번 안건도 같은 기준으로 성공 지표를 정렬해보세요.',
+        question: '이 투자가 올해 조직의 최우선 과제를 어떻게 앞당기나요?',
+        confidence: '근거 12건 · 높은 확신',
+      },
+      finance: {
+        headline: '중단 기준과 회수 시점을 명확히 해주세요.',
+        detail:
+          '현재 안에는 낙관 시나리오만 있습니다. 6개월 뒤 성과가 기준 미달일 때 축소하거나 중단하는 조건을 수치로 제시해야 합니다.',
+        question: '최악의 경우 손실 상한은 어디까지인가요?',
+        confidence: '근거 6건 · 보통 확신',
+      },
+    },
   },
-  director: {
-    headline: '전사 전략과 연결되는 한 문장이 필요합니다.',
-    detail:
-      '비용 절감보다 의사결정 리드타임 단축을 핵심 효과로 제시해왔습니다. 이번 안건도 같은 기준으로 성공 지표를 정렬해보세요.',
-    question: '이 투자가 올해 조직의 최우선 과제를 어떻게 앞당기나요?',
-    confidence: '근거 12건 · 높은 확신',
+  launch: {
+    id: 'launch',
+    label: '출시 일정 변경',
+    shortLabel: '출시 일정',
+    icon: 'L',
+    projectTitle: 'Project Nova · 출시 일정 변경',
+    fileName: 'Nova_출시계획_v7.pdf',
+    fileMeta: '12페이지 · 일정 변경 2건',
+    synthesis:
+      '고객 영향도를 기준으로 베타와 정식 출시를 분리하고, 품질 게이트와 대외 커뮤니케이션 책임자를 확정하세요.',
+    metrics: {common: 4, conflicts: 1, unresolved: 2},
+    issues: [
+      {label: '품질 게이트', reviewers: ['teamLead', 'director'], type: 'common'},
+      {label: '고객 공지 시점', reviewers: ['director', 'finance'], type: 'conflict'},
+      {label: '지연 비용 상한', reviewers: ['teamLead', 'finance'], type: 'open'},
+    ],
+    feedback: {
+      teamLead: {
+        headline: '정식 출시보다 품질 게이트가 먼저입니다.',
+        detail:
+          '통합 테스트와 장애 복구 훈련이 완료되지 않았습니다. 기능 수를 줄이더라도 품질 기준을 통과한 범위만 출시해야 합니다.',
+        question: '출시일을 지키기 위해 포기할 기능이 명확히 정해졌나요?',
+        confidence: '근거 10건 · 높은 확신',
+      },
+      director: {
+        headline: '일정 변경의 고객 메시지를 먼저 정리하세요.',
+        detail:
+          '내부 일정표보다 고객이 무엇을 언제 사용할 수 있는지가 중요합니다. 베타 공개와 정식 출시를 분리해 기대치를 관리하세요.',
+        question: '고객에게 약속한 가치는 어느 날짜부터 실제로 제공되나요?',
+        confidence: '근거 9건 · 높은 확신',
+      },
+      finance: {
+        headline: '지연 비용과 조기 출시 리스크를 비교해야 합니다.',
+        detail:
+          '한 달 지연 비용만 제시되어 있습니다. 장애 대응 비용과 신뢰 손실까지 포함한 두 시나리오의 손익을 비교해 주세요.',
+        question: '일정을 지켰을 때 발생할 수 있는 최대 품질 비용은 얼마인가요?',
+        confidence: '근거 5건 · 보통 확신',
+      },
+    },
   },
-  finance: {
-    headline: '중단 기준과 회수 시점을 명확히 해주세요.',
-    detail:
-      '현재 안에는 낙관 시나리오만 있습니다. 6개월 뒤 성과가 기준 미달일 때 축소하거나 중단하는 조건을 수치로 제시해야 합니다.',
-    question: '최악의 경우 손실 상한은 어디까지인가요?',
-    confidence: '근거 6건 · 보통 확신',
+  reorg: {
+    id: 'reorg',
+    label: '조직 개편 제안',
+    shortLabel: '조직 개편',
+    icon: 'O',
+    projectTitle: 'Platform Group · 조직 개편안',
+    fileName: '플랫폼그룹_조직개편안_v3.pdf',
+    fileMeta: '15페이지 · 역할 변경 6건',
+    synthesis:
+      '조직도보다 의사결정 권한과 협업 인터페이스를 먼저 정의하고, 전환 기간의 책임 공백을 별도 계획으로 관리하세요.',
+    metrics: {common: 3, conflicts: 3, unresolved: 2},
+    issues: [
+      {label: '의사결정 권한', reviewers: ['teamLead', 'director', 'finance'], type: 'common'},
+      {label: '전환 인력 비용', reviewers: ['director', 'finance'], type: 'conflict'},
+      {label: '책임 공백 기간', reviewers: ['teamLead', 'director'], type: 'open'},
+    ],
+    feedback: {
+      teamLead: {
+        headline: '역할보다 책임 경계를 먼저 정의해야 합니다.',
+        detail:
+          '새 조직도에는 팀 이름은 있지만 장애, 배포, 고객 요청의 최종 책임자가 없습니다. 실제 업무 흐름별 DRI를 명시하세요.',
+        question: '팀 사이에서 일이 멈출 때 최종 결정을 내릴 사람은 누구인가요?',
+        confidence: '근거 11건 · 높은 확신',
+      },
+      director: {
+        headline: '개편이 해결하려는 조직 문제를 하나로 좁혀주세요.',
+        detail:
+          '속도, 품질, 전문성 강화를 모두 목표로 두면 성공 여부를 판단하기 어렵습니다. 최우선 문제와 90일 지표가 필요합니다.',
+        question: '90일 뒤 무엇이 달라지면 이번 개편이 성공했다고 판단하나요?',
+        confidence: '근거 14건 · 높은 확신',
+      },
+      finance: {
+        headline: '전환 비용이 정상 운영비에 섞여 있습니다.',
+        detail:
+          '채용, 시스템 이전, 중복 운영 기간을 일회성 비용으로 분리해야 합니다. 효과가 나타나는 시점도 함께 제시하세요.',
+        question: '조직 개편 비용을 회수하는 시점은 언제인가요?',
+        confidence: '근거 7건 · 보통 확신',
+      },
+    },
   },
 };
 
@@ -187,9 +313,7 @@ function HeroProduct(): ReactNode {
           </div>
           <div className={styles.fakeComposer}>
             <span>보완 내용을 입력하거나 다시 검토받으세요</span>
-            <button type="button" tabIndex={-1} aria-hidden="true">
-              ↑
-            </button>
+            <span className={styles.composerSend} aria-hidden="true">↑</span>
           </div>
         </div>
       </div>
@@ -198,12 +322,48 @@ function HeroProduct(): ReactNode {
 }
 
 function ReviewDemo(): ReactNode {
+  const [scenarioId, setScenarioId] = useState<ScenarioId>('investment');
   const [selected, setSelected] = useState<AgentId[]>([
     'teamLead',
     'director',
     'finance',
   ]);
   const [activeAgent, setActiveAgent] = useState<AgentId>('director');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedScenario = params.get('scenario') as ScenarioId | null;
+    const requestedReviewer = params.get('reviewer') as AgentId | null;
+    const requestedReviewers = params
+      .get('reviewers')
+      ?.split(',')
+      .filter((id): id is AgentId => agents.some((agent) => agent.id === id));
+
+    if (requestedScenario && scenarios[requestedScenario]) {
+      setScenarioId(requestedScenario);
+    }
+    if (requestedReviewers?.length) {
+      setSelected(requestedReviewers);
+      setActiveAgent(
+        requestedReviewer && requestedReviewers.includes(requestedReviewer)
+          ? requestedReviewer
+          : requestedReviewers[0],
+      );
+    } else if (
+      requestedReviewer &&
+      agents.some((agent) => agent.id === requestedReviewer)
+    ) {
+      setActiveAgent(requestedReviewer);
+    }
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('scenario', scenarioId);
+    url.searchParams.set('reviewer', activeAgent);
+    url.searchParams.set('reviewers', selected.join(','));
+    window.history.replaceState({}, '', url);
+  }, [activeAgent, scenarioId, selected]);
 
   const toggleAgent = (id: AgentId) => {
     setSelected((current) => {
@@ -218,20 +378,59 @@ function ReviewDemo(): ReactNode {
     });
   };
 
+  const scenario = scenarios[scenarioId];
   const active = agents.find((agent) => agent.id === activeAgent) ?? agents[0];
-  const activeFeedback = feedback[active.id];
+  const activeFeedback = scenario.feedback[active.id];
   const selectedAgents = agents.filter((agent) => selected.includes(agent.id));
+
+  const handleTabKeyDown = (
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % selectedAgents.length;
+    if (event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + selectedAgents.length) % selectedAgents.length;
+    }
+    if (event.key === 'Home') nextIndex = 0;
+    if (event.key === 'End') nextIndex = selectedAgents.length - 1;
+    if (nextIndex === index) return;
+
+    event.preventDefault();
+    const nextAgent = selectedAgents[nextIndex];
+    setActiveAgent(nextAgent.id);
+    document.getElementById(`review-tab-${nextAgent.id}`)?.focus();
+  };
 
   return (
     <div className={styles.demoShell}>
       <div className={styles.demoToolbar}>
         <div>
           <span className={styles.demoLabel}>WORKTWIN REVIEW ROOM</span>
-          <strong>Project Nova · 투자 의사결정</strong>
+          <strong>{scenario.projectTitle}</strong>
         </div>
         <div className={styles.secureStatus}>
           <ShieldIcon />
           조직 전용 세션
+        </div>
+      </div>
+      <div className={styles.scenarioBar}>
+        <span>검토 시나리오</span>
+        <div
+          className={styles.scenarioPicker}
+          role="group"
+          aria-label="검토 시나리오 선택">
+          {Object.values(scenarios).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={scenarioId === item.id}
+              className={scenarioId === item.id ? styles.scenarioActive : ''}
+              onClick={() => setScenarioId(item.id)}>
+              <span aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </button>
+          ))}
         </div>
       </div>
       <div className={styles.demoGrid}>
@@ -239,6 +438,7 @@ function ReviewDemo(): ReactNode {
           <span className={styles.stepLabel}>01 · 리뷰어 선택</span>
           <Heading as="h3">누구의 관점이 필요한가요?</Heading>
           <p>에이전트를 선택해 의견을 합치거나, 한 사람의 판단을 깊게 탐색하세요.</p>
+          <span className={styles.selectionHint}>최소 1명의 리뷰어가 필요합니다.</span>
           <div className={styles.agentList}>
             {agents.map((agent) => {
               const isSelected = selected.includes(agent.id);
@@ -267,12 +467,12 @@ function ReviewDemo(): ReactNode {
             })}
           </div>
           <div className={styles.documentBrief}>
-            <div className={styles.documentBriefIcon}>N</div>
+            <div className={styles.documentBriefIcon}>{scenario.icon}</div>
             <div>
               <strong>검토 자료</strong>
-              <span>신규 협업 플랫폼 투자안 · v4</span>
+              <span>{scenario.fileName}</span>
             </div>
-            <span className={styles.pageCount}>18p</span>
+            <span className={styles.pageCount}>{scenario.fileMeta.split(' · ')[0]}</span>
           </div>
         </div>
 
@@ -286,21 +486,47 @@ function ReviewDemo(): ReactNode {
               </div>
               <span className={styles.reviewComplete}>사전 리뷰 완료</span>
             </div>
+            <div className={styles.reviewMetrics} aria-label="리뷰 결과 요약">
+              <div>
+                <strong>{scenario.metrics.common}</strong>
+                <span>공통 쟁점</span>
+              </div>
+              <div>
+                <strong>{scenario.metrics.conflicts}</strong>
+                <span>관점 충돌</span>
+              </div>
+              <div>
+                <strong>{scenario.metrics.unresolved}</strong>
+                <span>미해결 질문</span>
+              </div>
+            </div>
             <div className={styles.agentTabs} role="tablist" aria-label="리뷰어별 의견">
-              {selectedAgents.map((agent) => (
+              {selectedAgents.map((agent, index) => (
                 <button
                   key={agent.id}
+                  id={`review-tab-${agent.id}`}
                   type="button"
                   role="tab"
                   aria-selected={activeAgent === agent.id}
+                  aria-controls="review-panel"
+                  tabIndex={activeAgent === agent.id ? 0 : -1}
                   className={activeAgent === agent.id ? styles.activeTab : ''}
-                  onClick={() => setActiveAgent(agent.id)}>
+                  onClick={() => setActiveAgent(agent.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}>
                   {agent.name.replace(' WorkTwin', '')}
                 </button>
               ))}
             </div>
           </div>
-          <div className={styles.feedbackPanel} aria-live="polite">
+          <span className={styles.srOnly} aria-live="polite">
+            {active.name}의 리뷰를 표시합니다.
+          </span>
+          <div
+            key={`${scenarioId}-${active.id}`}
+            className={styles.feedbackPanel}
+            id="review-panel"
+            role="tabpanel"
+            aria-labelledby={`review-tab-${active.id}`}>
             <div className={styles.feedbackAuthor}>
               <span
                 className={styles.agentAvatar}
@@ -329,14 +555,43 @@ function ReviewDemo(): ReactNode {
               <span>역할별 기준</span>
             </div>
           </div>
+          <div className={styles.issueMatrix}>
+            <div className={styles.matrixHeader}>
+              <div>
+                <span className={styles.feedbackType}>관점 매트릭스</span>
+                <strong>누가 같은 쟁점을 보고 있나요?</strong>
+              </div>
+              <div className={styles.matrixAgents} aria-hidden="true">
+                {agents.map((agent) => (
+                  <span key={agent.id}>{agent.initials}</span>
+                ))}
+              </div>
+            </div>
+            <div className={styles.matrixRows}>
+              {scenario.issues.map((issue) => (
+                <div key={issue.label} className={styles.matrixRow}>
+                  <span>{issue.label}</span>
+                  <div className={styles.matrixDots} aria-label={`${issue.reviewers.length}명이 지적`}>
+                    {agents.map((agent) => (
+                      <i
+                        key={agent.id}
+                        className={
+                          issue.reviewers.includes(agent.id)
+                            ? styles[`dot_${issue.type}`]
+                            : ''
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
           <div className={styles.aggregateStrip}>
             <span className={styles.aggregateIcon}>✦</span>
             <div>
               <strong>여러 관점을 종합하면</strong>
-              <p>
-                단계별 출시 계획과 손실 상한을 추가한 뒤, 전략 목표와의 연결을
-                첫 페이지에서 명확히 설명하세요.
-              </p>
+              <p>{scenario.synthesis}</p>
             </div>
           </div>
         </div>

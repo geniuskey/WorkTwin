@@ -10,6 +10,7 @@
   overflow: hidden;
   background: #06080f;
   color: var(--ink);
+  color-scheme: dark;
 }
 
 .landing :global(h1),
@@ -26,10 +27,19 @@
 .landing :global(h4) {
   color: var(--ink);
   letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.landing p {
+  text-wrap: pretty;
 }
 
 .landing a {
   text-decoration: none;
+}
+
+.landing :is(a, button) {
+  -webkit-tap-highlight-color: rgba(155, 130, 255, 0.2);
 }
 
 .hero {
@@ -157,6 +167,7 @@
   border-radius: 12px;
   font-size: 0.94rem;
   font-weight: 750;
+  touch-action: manipulation;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -193,6 +204,16 @@
 .secondaryAction:hover {
   transform: translateY(-2px);
   color: inherit;
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible,
+.textLink:focus-visible,
+.agentCard:focus-visible,
+.agentTabs button:focus-visible,
+.scenarioPicker button:focus-visible {
+  outline: 3px solid #7df6e4;
+  outline-offset: 4px;
 }
 
 .primaryAction:hover {
@@ -400,11 +421,15 @@
   display: grid;
   flex: 1;
   gap: 3px;
+  min-width: 0;
 }
 
 .documentRow strong {
+  overflow: hidden;
   color: #e9ecf5;
   font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .documentRow span,
@@ -548,7 +573,7 @@
   font-size: 0.66rem;
 }
 
-.fakeComposer button {
+.composerSend {
   display: grid;
   place-items: center;
   width: 29px;
@@ -622,6 +647,10 @@
   padding: 120px 28px;
 }
 
+.demoSection {
+  scroll-margin-top: 74px;
+}
+
 .sectionIntro {
   width: min(1180px, 100%);
   margin: 0 auto 50px;
@@ -665,6 +694,87 @@
   padding: 0 22px;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.02);
+}
+
+.scenarioBar {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(155, 130, 255, 0.025);
+}
+
+.scenarioBar > span {
+  flex-shrink: 0;
+  color: #7f8799;
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+.scenarioPicker {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+}
+
+.scenarioPicker::-webkit-scrollbar {
+  display: none;
+}
+
+.scenarioPicker button {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 7px;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+  color: #8f97a9;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.scenarioPicker button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(155, 130, 255, 0.38);
+  color: #d8dce6;
+}
+
+.scenarioPicker button span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(155, 130, 255, 0.12);
+  color: #b8a8f2;
+  font-size: 0.59rem;
+  font-weight: 900;
+}
+
+.scenarioPicker button.scenarioActive {
+  border-color: rgba(43, 234, 208, 0.32);
+  background: linear-gradient(135deg, rgba(155, 130, 255, 0.12), rgba(43, 234, 208, 0.06));
+  color: #e9ecf4;
+}
+
+.scenarioPicker button.scenarioActive span {
+  background: linear-gradient(135deg, var(--purple), var(--mint));
+  color: #071015;
 }
 
 .demoToolbar > div:first-child {
@@ -739,6 +849,13 @@
   line-height: 1.55;
 }
 
+.selectionHint {
+  display: inline-block;
+  margin-top: 9px;
+  color: #737c90;
+  font-size: 0.62rem;
+}
+
 .agentList {
   display: grid;
   gap: 9px;
@@ -759,6 +876,7 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     border-color 160ms ease,
     background 160ms ease,
@@ -791,16 +909,23 @@
 .agentMeta {
   display: grid;
   gap: 3px;
+  min-width: 0;
 }
 
 .agentMeta strong {
+  overflow: hidden;
   color: #dfe3ed;
   font-size: 0.77rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .agentMeta small {
+  overflow: hidden;
   color: #6f788b;
   font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .agentLens {
@@ -888,6 +1013,42 @@
   padding: 6px 9px;
 }
 
+.reviewMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.reviewMetrics > div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.reviewMetrics strong {
+  color: #c6b9ff;
+  font-size: 1.08rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.reviewMetrics > div:nth-child(2) strong {
+  color: #ffcf82;
+}
+
+.reviewMetrics > div:nth-child(3) strong {
+  color: #78e5d4;
+}
+
+.reviewMetrics span {
+  color: #7f8799;
+  font-size: 0.59rem;
+}
+
 .agentTabs {
   display: flex;
   gap: 5px;
@@ -895,6 +1056,7 @@
   margin-top: 21px;
   padding-bottom: 1px;
   border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
 }
 
 .agentTabs button {
@@ -903,10 +1065,11 @@
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: #687084;
+  color: #7d8599;
   font: inherit;
   font-size: 0.69rem;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .agentTabs button.activeTab {
@@ -922,6 +1085,18 @@
   background:
     radial-gradient(circle at 100% 0, rgba(155, 130, 255, 0.07), transparent 40%),
     rgba(255, 255, 255, 0.02);
+  animation: panelReveal 220ms ease-out;
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .feedbackAuthor {
@@ -934,11 +1109,15 @@
   display: grid;
   flex: 1;
   gap: 2px;
+  min-width: 0;
 }
 
 .feedbackAuthor strong {
+  overflow: hidden;
   color: #dee2ec;
   font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .feedbackAuthor span,
@@ -1010,6 +1189,112 @@
   background: transparent;
   color: #8a92a4;
   font-weight: 800;
+}
+
+.issueMatrix {
+  margin-top: 13px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.016);
+}
+
+.matrixHeader,
+.matrixRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px;
+  gap: 14px;
+  align-items: center;
+}
+
+.matrixHeader > div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.matrixHeader strong {
+  color: #cfd3de;
+  font-size: 0.7rem;
+}
+
+.matrixAgents,
+.matrixDots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+}
+
+.matrixAgents span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: #8d95a7;
+  font-size: 0.56rem;
+  font-weight: 800;
+}
+
+.matrixRows {
+  display: grid;
+  margin-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.matrixRow {
+  min-height: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.matrixRow:last-child {
+  border-bottom: 0;
+}
+
+.matrixRow > span {
+  overflow: hidden;
+  color: #858da0;
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.matrixDots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.matrixDots i.dot_common {
+  border-color: transparent;
+  background: var(--purple);
+  box-shadow: 0 0 9px rgba(155, 130, 255, 0.45);
+}
+
+.matrixDots i.dot_conflict {
+  border-color: transparent;
+  background: var(--amber);
+  box-shadow: 0 0 9px rgba(255, 189, 102, 0.4);
+}
+
+.matrixDots i.dot_open {
+  border-color: transparent;
+  background: var(--mint);
+  box-shadow: 0 0 9px rgba(43, 234, 208, 0.4);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .aggregateStrip {
@@ -1552,6 +1837,16 @@
     padding: 16px;
   }
 
+  .scenarioBar {
+    display: grid;
+    gap: 7px;
+    padding: 12px 16px;
+  }
+
+  .scenarioPicker {
+    margin: 0 -2px;
+  }
+
   .secureStatus {
     display: none;
   }
@@ -1576,6 +1871,26 @@
 
   .resultHeading {
     display: block;
+  }
+
+  .reviewMetrics {
+    gap: 5px;
+  }
+
+  .reviewMetrics > div {
+    display: grid;
+    gap: 1px;
+    padding: 9px 8px;
+  }
+
+  .reviewMetrics strong {
+    font-size: 1rem;
+  }
+
+  .matrixHeader,
+  .matrixRow {
+    grid-template-columns: minmax(0, 1fr) 86px;
+    gap: 8px;
   }
 
   .reviewComplete {
@@ -1625,5 +1940,9 @@
   .agentCard,
   .useCaseCard {
     transition: none;
+  }
+
+  .feedbackPanel {
+    animation: none;
   }
 }

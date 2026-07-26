@@ -21,6 +21,9 @@ WorkTwin 데스크톱 앱이 개인의 메일함에서 페르소나와 업무 �
 
 ```mermaid
 sequenceDiagram
+    accTitle: 리더 보고 전 다중 WorkTwin 사전 리뷰 순서
+    accDescr: 작성자가 보고서를 제출하면 팀 리더와 본부장 WorkTwin이 역할별로 검토하고 공통 쟁점과 예상 질문을 돌려준 뒤 실제 리더들이 공식 결정을 내리는 순서입니다.
+
     autonumber
     actor Author as 보고서 작성자
     participant Web as WorkTwin 웹
@@ -87,6 +90,9 @@ sequenceDiagram
 
 ```mermaid
 journey
+    accTitle: WorkTwin 도입 전후의 리더 보고 경험 비교
+    accDescr: 기존 방식은 회의에서 첫 질문과 누락을 발견하지만 WorkTwin 활용 방식은 회의 전에 예상 질문을 확인하고 핵심 의제 중심으로 실제 회의를 진행합니다.
+
     title 리더 보고 경험의 변화
     section 기존 방식
       자료 작성: 3: 작성자

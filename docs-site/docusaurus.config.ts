@@ -15,6 +15,12 @@ const config: Config = {
 
   url: 'https://geniuskey.github.io',
   baseUrl: '/WorkTwin/',
+  stylesheets: [
+    {
+      href: '/WorkTwin/vendor/fonts/pretendard.css',
+      type: 'text/css',
+    },
+  ],
 
   organizationName: 'geniuskey',
   projectName: 'WorkTwin',
@@ -35,6 +41,10 @@ const config: Config = {
   themes: ['@docusaurus/theme-mermaid'],
 
   headTags: [
+    {
+      tagName: 'meta',
+      attributes: {name: 'theme-color', content: '#06080f'},
+    },
     {tagName: 'meta', attributes: {property: 'og:type', content: 'website'}},
     {tagName: 'meta', attributes: {property: 'og:site_name', content: 'WorkTwin'}},
     {
@@ -93,7 +103,11 @@ const config: Config = {
   themeConfig: {
     image: 'img/og-image.png',
     mermaid: {
-      theme: {light: 'neutral', dark: 'dark'},
+      theme: {light: 'neo', dark: 'neo-dark'},
+      options: {
+        fontFamily:
+          'Pretendard, Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
+      },
     },
     metadata: [
       {name: 'keywords', content: 'WorkTwin, 이메일 에이전트, 메일함 RAG, 페르소나, 다중 에이전트, 보고서 리뷰, 의사결정 시뮬레이션, 업무 자동화, 로컬 우선'},
