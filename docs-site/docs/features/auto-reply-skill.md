@@ -5,6 +5,8 @@ description: 반복되는 답장 패턴을 agent skill로 만들어 WorkTwin이 
 
 # 자동 답장 스킬
 
+![반복 답장 패턴을 실행 가능한 스킬로 만들고 초안 제안과 제한적 자동 발송으로 운영하는 과정](/img/generated/auto-reply-skill-infographic.png)
+
 [보낸 메일함 페르소나 분석](./sent-mail-persona-analysis.md)에서 "반복적이고 어렵지 않은" 것으로 분류된 답장 패턴은, 실제로 실행 가능한 **agent skill**로 변환됩니다. 이 스킬을 통해 WorkTwin은 유사한 메일이 다시 들어왔을 때 나를 대신해 답장할 수 있습니다.
 
 ## 패턴에서 스킬로
