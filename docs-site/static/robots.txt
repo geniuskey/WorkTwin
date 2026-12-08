@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://geniuskey.github.io/WorkTwin/sitemap.xml
+Sitemap: https://pages.euiyun.com/WorkTwin/sitemap.xml

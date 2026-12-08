@@ -13,7 +13,7 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://geniuskey.github.io',
+  url: 'https://pages.euiyun.com',
   baseUrl: '/WorkTwin/',
   stylesheets: [
     {
@@ -55,7 +55,7 @@ const config: Config = {
         '@type': 'WebSite',
         name: 'WorkTwin',
         alternateName: '내 메일함으로 만드는 업무 에이전트',
-        url: 'https://geniuskey.github.io/WorkTwin/',
+        url: 'https://pages.euiyun.com/WorkTwin/',
         description:
           '메일함에서 개인의 업무 페르소나를 만들고, 동료와 리더의 WorkTwin 에이전트에게 보고서와 의사결정 안건을 사전 리뷰받는 협업 시스템.',
         inLanguage: 'ko',
@@ -84,12 +84,12 @@ const config: Config = {
             const items = await defaultCreateSitemapItems(rest);
             return [
               ...items.map((item) =>
-                item.url === 'https://geniuskey.github.io/WorkTwin/'
+                item.url === 'https://pages.euiyun.com/WorkTwin/'
                   ? {...item, priority: 1.0}
                   : item,
               ),
               {
-                url: 'https://geniuskey.github.io/WorkTwin/slides/',
+                url: 'https://pages.euiyun.com/WorkTwin/slides/',
                 changefreq: 'weekly' as const,
                 priority: 0.8,
               },
